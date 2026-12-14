@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="icon" type="image/png" href="images/dd_lifelog_icon.png">
+    <title>가오슝 가족 여행 대시보드 — 3박 4일 (은찬 7세 & 은채 18개월) | EmStudio</title>
+    <meta name="description" content="2027.02.24~02.27 트리니티항공 TW671/TW672로 떠나는 4인 가족 가오슝 3박 4일 여행 대시보드: 일정 타임라인, 컨딩 렌터카 당일치기, 교통 가이드, 18개월 아기 케어, 체크리스트.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #020617; color: #f8fafc; }
+        .gradient-sun { background: linear-gradient(135deg, #fbbf24, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
+        .glass-card { background: rgba(30, 41, 59, 0.65); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); }
+        .card-hover:hover { border-color: rgba(251, 146, 60, 0.45); transform: translateY(-2px); transition: all 0.25s ease; }
+        .tab-btn.active { background-color: #ea580c; color: #ffffff; border-color: #fb923c; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #000000 !important; }
+            .glass, .glass-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #000000 !important; }
+            .text-white, .text-slate-100, .text-slate-200, .text-slate-300 { color: #0f172a !important; }
+            .text-slate-400, .text-slate-500 { color: #475569 !important; }
+        }
+        .nav-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+        .nav-scroll::-webkit-scrollbar { display: none; }
+    </style>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body class="scroll-smooth min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header Navbar -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 no-print">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-3">
+            <a href="index.html" class="flex items-center space-x-3 min-w-0">
+                <span class="text-2xl">🌴</span>
+                <div class="min-w-0">
+                    <span class="text-lg md:text-xl font-extrabold text-white tracking-tight">가오슝가족여행</span>
+                    <span class="hidden sm:inline text-[10px] font-semibold text-orange-300 px-2 py-0.5 rounded bg-orange-500/10 border border-orange-500/20 ml-2">3박 4일 · 컨딩 포함</span>
+                </div>
+            </a>
+            <div class="hidden md:flex nav-scroll items-center gap-x-3 lg:gap-x-5 text-sm font-medium text-slate-300 max-w-[62vw]">
+                <a href="index.html" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">Home</a>
+                <a href="kaohsiung-kids-cards.html" class="whitespace-nowrap flex-shrink-0 px-3 py-1 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 hover:bg-orange-500/30 transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
+                    <span>🎒 7세 카드뉴스&퀴즈</span>
+                </a>
+                <a href="#flight" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">✈️ 항공권</a>
+                <a href="#itinerary" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">📅 타임라인</a>
+                <a href="#transport" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">🚇 교통</a>
+                <a href="#rentacar" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">🚗 컨딩 렌터카</a>
+                <a href="#baby-care" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">👶 18개월 케어</a>
+                <a href="#checklist" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">✅ 체크리스트</a>
+                <a href="#phrasebook" class="whitespace-nowrap flex-shrink-0 hover:text-orange-300 transition">🗣️ 소통카드</a>
+                <button onclick="window.print()" class="whitespace-nowrap flex-shrink-0 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-600 transition">🖨️ 인쇄/PDF</button>
+            </div>
+            <div class="md:hidden flex items-center gap-2">
+                <button onclick="window.print()" class="bg-slate-800 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700">🖨️</button>
+                <button id="mobileMenuBtn" class="p-2 text-slate-300 hover:text-white focus:outline-none" aria-label="메뉴 열기">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-4 bg-slate-900 border-b border-slate-800 space-y-2 text-sm">
+            <a href="index.html" class="block py-1.5 text-slate-300 hover:text-orange-300">Home</a>
+            <a href="kaohsiung-kids-cards.html" class="block py-1.5 text-orange-300 font-bold hover:text-orange-200">🎒 7세 은찬이의 가오슝 카드뉴스 & 퀴즈</a>
+            <a href="#flight" class="block py-1.5 text-slate-300 hover:text-orange-300">✈️ 왕복 항공권 일정</a>
+            <a href="#itinerary" class="block py-1.5 text-slate-300 hover:text-orange-300">📅 타임라인 스케쥴 관리</a>
+            <a href="#transport" class="block py-1.5 text-slate-300 hover:text-orange-300">🚇 가오슝 교통 가이드</a>
+            <a href="#rentacar" class="block py-1.5 text-slate-300 hover:text-orange-300">🚗 렌터카 & 컨딩 드라이브</a>
+            <a href="#baby-care" class="block py-1.5 text-slate-300 hover:text-orange-300">👶 18개월 맞춤케어</a>
+            <a href="#checklist" class="block py-1.5 text-slate-300 hover:text-orange-300">✅ 준비 체크리스트</a>
+            <a href="#phrasebook" class="block py-1.5 text-slate-300 hover:text-orange-300">🗣️ 필수 소통카드</a>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-6 max-w-6xl mx-auto flex-grow w-full min-w-0">
+
+        <!-- Hero Section & D-Day Countdown -->
+        <section class="mb-10">
+            <div class="glass p-6 md:p-8 rounded-3xl border border-orange-500/30 relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-3 gap-8 items-center relative">
+                    <div class="lg:col-span-2">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 flex items-center gap-1">
+                                <span>🌴</span> 가오슝 3박 4일 가족 여행
+                            </span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">4인 가족 맞춤 투어</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                                <span>✈️</span> 트리니티항공 왕복 확정
+                            </span>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-black text-white leading-tight mb-3">
+                            은찬 & 은채와 함께하는<br>
+                            <span class="gradient-sun">가오슝 가족 여행 대시보드</span>
+                        </h1>
+                        <p class="text-sm md:text-base text-slate-300 leading-relaxed mb-6">
+                            2027.02.24(수) ~ 02.27(토) · 기차 좋아하는 7세 은찬이와 18개월(2025.08.27생) 은채의 따뜻한 남쪽 항구도시 여행! 2일차는 렌터카로 컨딩 바다까지 다녀와요.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center">
+                                <div class="text-2xl mb-1">👨‍💼</div>
+                                <div class="text-xs font-bold text-white">아빠</div>
+                                <div class="text-[10px] text-slate-400">렌터카 운전 & 짐꾼</div>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center">
+                                <div class="text-2xl mb-1">👩‍💼</div>
+                                <div class="text-xs font-bold text-white">엄마</div>
+                                <div class="text-[10px] text-slate-400">케어 & 식단 총괄</div>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center">
+                                <div class="text-2xl mb-1">👦</div>
+                                <div class="text-xs font-bold text-white">첫째 은찬 (7세)</div>
+                                <div class="text-[10px] text-slate-400">기차·경전철·페리</div>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center">
+                                <div class="text-2xl mb-1">👶</div>
+                                <div class="text-xs font-bold text-white">둘째 은채 (18개월)</div>
+                                <div class="text-[10px] text-slate-400">걸음마·유아식·낮잠</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Countdown Card -->
+                    <div class="bg-slate-900/90 border border-orange-500/30 rounded-3xl p-5 shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-orange-200">🛫 인천공항 출국 D-Day</span>
+                            <span id="ddayBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-orange-500 text-white shadow-sm animate-pulse">D-DAY</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-slate-800/80 rounded-xl py-2 border border-slate-700">
+                                <span id="cntDays" class="text-xl md:text-2xl font-black text-orange-300 block font-mono">00</span>
+                                <span class="text-[10px] text-slate-400">일</span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl py-2 border border-slate-700">
+                                <span id="cntHours" class="text-xl md:text-2xl font-black text-white block font-mono">00</span>
+                                <span class="text-[10px] text-slate-400">시간</span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl py-2 border border-slate-700">
+                                <span id="cntMinutes" class="text-xl md:text-2xl font-black text-white block font-mono">00</span>
+                                <span class="text-[10px] text-slate-400">분</span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl py-2 border border-slate-700">
+                                <span id="cntSeconds" class="text-xl md:text-2xl font-black text-amber-400 block font-mono">00</span>
+                                <span class="text-[10px] text-slate-400">초</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-[11px] text-slate-400 flex items-center gap-1.5">
+                            <span>✈️</span> <span>2027.02.24(수) 13:25 인천(ICN) 출발 기준</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Summary Bar -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-800 relative">
+                    <div class="flex items-center gap-3 bg-slate-900/60 rounded-2xl p-3 border border-slate-800">
+                        <span class="text-2xl">🛫</span>
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-slate-400 block">출국편</span>
+                            <span class="text-xs font-bold text-white">TW671 (13:25 → 15:55)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-900/60 rounded-2xl p-3 border border-slate-800">
+                        <span class="text-2xl">🛬</span>
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-slate-400 block">귀국편</span>
+                            <span class="text-xs font-bold text-white">TW672 (17:00 → 20:45)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-900/60 rounded-2xl p-3 border border-slate-800">
+                        <span class="text-2xl">🏨</span>
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-slate-400 block">숙소 (미정 · 추천 지역)</span>
+                            <span class="text-xs font-bold text-white">가오슝역·메이리다오역 인근</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-900/60 rounded-2xl p-3 border border-slate-800">
+                        <span class="text-2xl">🚗</span>
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-slate-400 block">2일차 (2/25 목)</span>
+                            <span class="text-xs font-bold text-white">컨딩 렌터카 당일치기</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kids Card News & Quiz Banner -->
+        <section class="mb-10">
+            <div class="glass p-5 md:p-6 rounded-3xl border border-orange-500/40 bg-gradient-to-r from-orange-950/40 via-slate-900/60 to-amber-950/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-300 flex items-center justify-center text-3xl shadow-lg shrink-0">🎒</div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-200 border border-orange-500/40 text-[10px] font-bold">7세 어린이 전용</span>
+                            <span class="text-xs font-semibold text-amber-300">⭐️ 12가지 이야기 & 퀴즈</span>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-extrabold text-white">은찬이의 가오슝 탐험 카드뉴스 & 퀴즈 모험</h3>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            트리니티항공, 무지개 천장 빛의 돔, 잔디 위 경전철, 하마싱 기찻길, 페리 타고 치진섬, 용호탑, 벨루가와 컨딩 등대, 중국어 회화까지 미리 배워요!
+                        </p>
+                    </div>
+                </div>
+                <a href="kaohsiung-kids-cards.html" class="w-full md:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-slate-950 font-black text-sm shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+                    모험 시작하기 →
+                </a>
+            </div>
+        </section>
+
+        <!-- Flight Schedule -->
+        <section id="flight" class="mb-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <span>✈️</span> 왕복 비행기 상세 일정표 (트리니티항공)
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        출국 TW671 & 귀국 TW672 직항 · 스카이스캐너 항공편 세부 정보 기준
+                    </p>
+                </div>
+                <span class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/30">
+                    직항 왕복 · 수하물 규정은 예약 내역 확인
+                </span>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Outbound -->
+                <div class="glass-card rounded-3xl border border-sky-500/40 p-6 relative overflow-hidden shadow-xl flex flex-col justify-between">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-sky-400 to-indigo-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-700/60 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm border border-sky-500/30">🛫</span>
+                                <div>
+                                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider block">출국 상세일정</span>
+                                    <span class="text-sm font-extrabold text-white">2027년 2월 24일 (수)</span>
+                                </div>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">
+                                <span class="text-xs font-extrabold text-white">트리니티 TW671</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 my-4">
+                            <div class="text-left">
+                                <div class="text-2xl sm:text-3xl font-black text-white font-mono">13:25</div>
+                                <div class="text-xs font-bold text-sky-300 mt-0.5">서울 (ICN)</div>
+                                <div class="text-[11px] text-slate-400">인천 국제공항</div>
+                            </div>
+                            <div class="flex-1 px-2 text-center">
+                                <div class="text-[11px] font-bold text-sky-400 mb-1">3시간 30분</div>
+                                <div class="relative flex items-center justify-center">
+                                    <div class="w-full h-0.5 bg-slate-700"></div>
+                                    <div class="absolute bg-slate-900 px-2 text-slate-400 text-xs">✈️</div>
+                                </div>
+                                <div class="text-[10px] text-slate-500 mt-1">직항</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl sm:text-3xl font-black text-white font-mono">15:55</div>
+                                <div class="text-xs font-bold text-sky-300 mt-0.5">가오슝 (KHH)</div>
+                                <div class="text-[11px] text-slate-400">가오슝 국제공항</div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-xs space-y-2.5 mt-5">
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">기종</span>
+                                <span class="font-bold text-white text-right">보잉 737 MAX (협동체)</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">좌석</span>
+                                <span class="font-bold text-white text-right">3-3 배열 · 앞뒤 간격 74cm</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">기내 서비스</span>
+                                <span class="font-bold text-white text-right">가벼운 식사 사전 주문(유료) · USB 단자</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">공항 권장 도착</span>
+                                <span class="font-bold text-amber-300 text-right">10:25 (출발 3시간 전)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-[11px] text-slate-400 flex items-start gap-2 bg-sky-950/20 p-2.5 rounded-xl border border-sky-900/40">
+                        <span class="text-amber-400 text-xs">💡</span>
+                        <span><strong>탑승 팁:</strong> 3-3 배열이라 가족 4명이 한 줄(3석)+통로 건너 1석으로 앉기 좋아요. 점심을 공항에서 먹고 타거나 기내식을 미리 주문하세요. 이착륙 때 은채는 빨대컵 물·간식으로 귀 통증 예방!</span>
+                    </div>
+                </div>
+
+                <!-- Inbound -->
+                <div class="glass-card rounded-3xl border border-amber-500/40 p-6 relative overflow-hidden shadow-xl flex flex-col justify-between">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber-400 to-rose-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-700/60 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm border border-amber-500/30">🛬</span>
+                                <div>
+                                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block">귀국 상세일정</span>
+                                    <span class="text-sm font-extrabold text-white">2027년 2월 27일 (토)</span>
+                                </div>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">
+                                <span class="text-xs font-extrabold text-white">트리니티 TW672</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 my-4">
+                            <div class="text-left">
+                                <div class="text-2xl sm:text-3xl font-black text-white font-mono">17:00</div>
+                                <div class="text-xs font-bold text-amber-300 mt-0.5">가오슝 (KHH)</div>
+                                <div class="text-[11px] text-slate-400">가오슝 국제공항</div>
+                            </div>
+                            <div class="flex-1 px-2 text-center">
+                                <div class="text-[11px] font-bold text-amber-400 mb-1">2시간 45분</div>
+                                <div class="relative flex items-center justify-center">
+                                    <div class="w-full h-0.5 bg-slate-700"></div>
+                                    <div class="absolute bg-slate-900 px-2 text-slate-400 text-xs">✈️</div>
+                                </div>
+                                <div class="text-[10px] text-slate-500 mt-1">직항</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl sm:text-3xl font-black text-white font-mono">20:45</div>
+                                <div class="text-xs font-bold text-amber-300 mt-0.5">서울 (ICN)</div>
+                                <div class="text-[11px] text-slate-400">인천 국제공항</div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-xs space-y-2.5 mt-5">
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">기종·좌석</span>
+                                <span class="font-bold text-white text-right">예약 내역에서 확인</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">공항 권장 도착</span>
+                                <span class="font-bold text-amber-300 text-right">14:00 (출발 3시간 전)</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-3 text-slate-300">
+                                <span class="text-slate-400 shrink-0">공항 이동</span>
+                                <span class="font-bold text-emerald-300 text-right">MRT 레드라인 → 공항역(R4)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-[11px] text-slate-400 flex items-start gap-2 bg-amber-950/20 p-2.5 rounded-xl border border-amber-900/40">
+                        <span class="text-amber-400 text-xs">💡</span>
+                        <span><strong>귀국 팁:</strong> 2/27(토)은 대만 228 화평기념일 연휴(2/28 일요일 → 3/1 월요일 대체휴일 예상) 첫날이라 공항이 붐빌 수 있어요. 여유 있게 출발하세요. 도착 20:45라 은채 저녁·잠옷 준비를 기내에서!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Itinerary -->
+        <section id="itinerary" class="mb-12">
+            <div class="glass p-6 md:p-8 rounded-3xl border border-orange-500/30">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                                <span>📅</span> 일자별 여행 스케쥴 타임라인
+                            </h2>
+                            <span class="text-xs bg-orange-500/20 text-orange-200 px-2.5 py-0.5 rounded-full border border-orange-500/30 font-semibold">실시간 수정 지원</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-400">
+                            추천 일정 초안입니다. 직접 수정·추가하면 이 브라우저에 자동 저장돼요. 운영시간·요금은 출발 전 공식 사이트에서 한 번 더 확인하세요.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <button onclick="openAddModal()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-lg">➕ 일정 추가</button>
+                        <button onclick="resetItineraryToDefault()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-2 rounded-xl border border-slate-700 transition">🔄 추천일정 복원</button>
+                        <button onclick="exportItineraryJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-2 rounded-xl border border-slate-700 transition">📤 내보내기</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 my-6">
+                    <button onclick="changeDayTab('all')" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold transition border border-slate-700" id="tab-all">전체 일정 (3박 4일)</button>
+                    <button onclick="changeDayTab('1')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition border border-slate-800" id="tab-1">1일차 (2/24 수) · 도착 & 빛의 돔</button>
+                    <button onclick="changeDayTab('2')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition border border-slate-800" id="tab-2">2일차 (2/25 목) · 컨딩 렌터카</button>
+                    <button onclick="changeDayTab('3')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition border border-slate-800" id="tab-3">3일차 (2/26 금) · 기차 & 치진섬</button>
+                    <button onclick="changeDayTab('4')" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition border border-slate-800" id="tab-4">4일차 (2/27 토) · 용호탑 & 귀국</button>
+                </div>
+
+                <div id="mapViewContainer" class="mb-6 w-full hidden"></div>
+                <div id="timelineContainer" class="space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- Transport Guide -->
+        <section id="transport" class="mb-12">
+            <div class="glass p-6 md:p-8 rounded-3xl border border-sky-500/30">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2"><span>🚇</span> 가오슝 교통 가이드 & 일자별 이용 동선</h2>
+                    <p class="text-xs md:text-sm text-slate-400 mt-1">시내는 MRT·경전철·페리로, 컨딩은 렌터카로 다녀요. 교통카드 한 장이면 MRT·경전철·페리를 모두 탈 수 있어요.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-rose-500/30">
+                        <div class="text-2xl mb-2">🚇</div>
+                        <div class="font-bold text-white text-sm mb-1">MRT (지하철)</div>
+                        <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                            <li><span class="text-rose-300 font-bold">레드라인</span>: 공항(R4) ↔ 메이리다오(R10) ↔ 가오슝역(R11)</li>
+                            <li>공항 → 메이리다오 약 16~18분</li>
+                            <li><span class="text-orange-300 font-bold">오렌지라인</span>: 메이리다오(O5) ↔ 시즈완(O1, 하마싱)</li>
+                            <li>역·열차 안 음식물 섭취 금지</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-emerald-500/30">
+                        <div class="text-2xl mb-2">🚋</div>
+                        <div class="font-bold text-white text-sm mb-1">환상 경전철 (LRT)</div>
+                        <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                            <li>시내를 한 바퀴 도는 순환 트램</li>
+                            <li>하마싱역이 노선 끝(종점) · 시즈완역 바로 옆</li>
+                            <li>정류장에서 충전하는 무가선 구간이 있어요</li>
+                            <li>저상 차량이라 유모차 탑승 편리</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-cyan-500/30">
+                        <div class="text-2xl mb-2">⛴️</div>
+                        <div class="font-bold text-white text-sm mb-1">구산 ↔ 치진 페리</div>
+                        <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                            <li>시즈완역에서 걸어서 약 6분</li>
+                            <li>낮에는 배가 자주 다녀요 (대략 10~15분 간격)</li>
+                            <li>성인 편도 약 30 NT$ · 교통카드 할인 · 6세 이하 무료</li>
+                            <li>요금·운항은 현장 게시판 확인</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-amber-500/30">
+                        <div class="text-2xl mb-2">💳</div>
+                        <div class="font-bold text-white text-sm mb-1">교통카드</div>
+                        <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                            <li>아이패스(一卡通) 또는 이지카드(悠遊卡)</li>
+                            <li>공항역·편의점에서 구매·충전</li>
+                            <li>MRT·경전철·페리·편의점 결제 가능</li>
+                            <li>은찬이 어린이 요금은 역 창구에 문의</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-sky-500/30">
+                        <div class="font-bold text-sky-300 text-sm mb-2">🔵 1일차 이동 순서</div>
+                        <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+                            <li>가오슝 공항역 (R4) — 레드라인 탑승</li>
+                            <li>메이리다오 (R10) 또는 가오슝역 (R11) — 숙소 체크인</li>
+                            <li>메이리다오 (R10) — 빛의 돔 · 류허 야시장 (도보)</li>
+                        </ol>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-emerald-500/30">
+                        <div class="font-bold text-emerald-300 text-sm mb-2">🟢 2일차 이동 순서 (렌터카)</div>
+                        <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+                            <li>숙소 근처 렌터카 지점 — 차량·카시트 인수</li>
+                            <li>국립해양생물박물관 (처청) — 약 1시간 30분~2시간</li>
+                            <li>헝춘·남만 해변 → 어롼비 등대 공원</li>
+                            <li>가오슝 복귀 (약 2시간~2시간 30분) · 차량 반납</li>
+                        </ol>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-violet-500/30">
+                        <div class="font-bold text-violet-300 text-sm mb-2">🟣 3일차 이동 순서</div>
+                        <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+                            <li>메이리다오 (O5) → 시즈완 (O1) — 오렌지라인</li>
+                            <li>하마싱 철도문화원 (도보) → 구산 선착장 (도보 약 6분)</li>
+                            <li>페리 → 치진섬 → 페리로 복귀</li>
+                            <li>하마싱역 경전철 탑승 → 아이허 강변</li>
+                        </ol>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-amber-500/30">
+                        <div class="font-bold text-amber-300 text-sm mb-2">🟠 4일차 이동 순서</div>
+                        <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+                            <li>숙소 → 연지담 용호탑 (레드라인 북쪽 방향 + 택시/도보, 또는 택시)</li>
+                            <li>숙소로 돌아와 짐 찾기</li>
+                            <li>메이리다오/가오슝역 → 공항역 (R4) — 14:00 도착 목표</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rent-a-car & Kenting -->
+        <section id="rentacar" class="mb-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2"><span>🚗</span> 렌터카 & 컨딩 드라이브 가이드</h2>
+                    <p class="text-xs md:text-sm text-slate-400 mt-1">2일차(2/25 목) 하루 렌트 · 가오슝 시내 ↔ 컨딩 약 100km, 편도 약 2시간</p>
+                </div>
+                <span class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">아빠 운전 · 카시트 2개</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-sky-500/30 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-xl border border-sky-500/30">🪪</span>
+                        <h3 class="font-bold text-white text-base">필수 서류</h3>
+                    </div>
+                    <ul class="space-y-1.5 text-slate-300 text-xs list-disc list-inside">
+                        <li><strong>국제운전면허증</strong> (한국 발급, 체류 30일 이내 운전 가능)</li>
+                        <li><strong>한국 운전면허증 원본</strong> — 국제면허증만 있으면 렌트 불가</li>
+                        <li>여권 · 예약 확인서 · 신용카드 (보증금)</li>
+                    </ul>
+                    <p class="text-[11px] text-slate-500 mt-3">근거: 주한 타이베이대표부 안내. 출발 전 렌터카 회사 조건도 확인하세요.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-amber-500/30 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-xl border border-amber-500/30">👶</span>
+                        <h3 class="font-bold text-white text-base">카시트 & 아이 좌석</h3>
+                    </div>
+                    <ul class="space-y-1.5 text-slate-300 text-xs list-disc list-inside">
+                        <li>예약할 때 <strong>은채용 카시트 + 은찬이용 카시트/부스터</strong> 2개 요청</li>
+                        <li>대만은 어린이 보호장구 착용 규정이 있고, 어린이는 뒷좌석에 앉혀요</li>
+                        <li>은채는 왕복 차 안에서 낮잠 — 담요·쪽쪽이·간식 준비</li>
+                    </ul>
+                    <p class="text-[11px] text-slate-500 mt-3">세부 연령 기준은 자료마다 달라요. 렌터카 회사에 확인하세요.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-emerald-500/30 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-xl border border-emerald-500/30">🛣️</span>
+                        <h3 class="font-bold text-white text-base">운전 팁</h3>
+                    </div>
+                    <ul class="space-y-1.5 text-slate-300 text-xs list-disc list-inside">
+                        <li>한국과 같은 <strong>우측 통행 · 왼쪽 운전석</strong></li>
+                        <li>스쿠터가 아주 많아요 — 우회전·차선 변경 때 오른쪽 확인</li>
+                        <li>고속도로 통행료는 차량 eTag로 정산되는 경우가 많아요 (예약 때 확인)</li>
+                        <li>주유: “95 무연 가득” = <span class="text-amber-300">95無鉛 加滿</span></li>
+                        <li>귀가 시간대 시내 정체 고려 — 16:30 전후 컨딩 출발 권장</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 18-Month Toddler Care -->
+        <section id="baby-care" class="mb-12">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2"><span>👶</span> 18개월 은채 맞춤 토들러 케어 가이드</h2>
+                    <p class="text-xs md:text-sm text-slate-400 mt-1">2025.08.27생 → 2월 여행 때 <strong class="text-amber-300">약 18개월</strong>. 잘 걷고, 뭐든 만져 보고 싶은 시기예요.</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-amber-500/30 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-xl border border-amber-500/30">🍚</span>
+                        <div>
+                            <h3 class="font-bold text-white text-base">식사 (유아식)</h3>
+                            <span class="text-[11px] text-amber-400">어른 메뉴 덜어 먹기</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-1 text-slate-300 text-[11px] list-disc list-inside bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        <li><strong>야시장:</strong> 고구마볼, 계란빵, 바나나 (뜨거운 건 식혀서)</li>
+                        <li><strong>식당:</strong> 계란볶음밥·흰죽·찐만두 (싱겁게 요청)</li>
+                        <li><strong>치진섬:</strong> 생선살·새우살 (매운 소스 X, 가시 확인)</li>
+                        <li>매운 요리는 “不要辣(안 맵게)” 카드 활용</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-sky-500/30 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-xl border border-sky-500/30">😴</span>
+                        <div>
+                            <h3 class="font-bold text-white text-base">낮잠 & 이동</h3>
+                            <span class="text-[11px] text-sky-400">하루 1번 낮잠 동선</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-1 text-slate-300 text-[11px] list-disc list-inside bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        <li><strong>2일차:</strong> 컨딩 오가는 차 안 카시트 낮잠</li>
+                        <li><strong>3일차:</strong> 치진섬 → 보얼예술특구 유모차 낮잠</li>
+                        <li><strong>4일차:</strong> 비행기 안 (17:00 출발) 낮잠/저녁잠</li>
+                        <li>휴대용 유모차 + 아기띠 둘 다 챙기기 (페리·용호탑 계단)</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-rose-500/30 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-xl border border-rose-500/30">☀️</span>
+                        <div>
+                            <h3 class="font-bold text-white text-base">날씨 & 안전</h3>
+                            <span class="text-[11px] text-rose-400">2월 말 남부 대만</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-1 text-slate-300 text-[11px] list-disc list-inside bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        <li>낮은 따뜻하고 햇볕이 강해요 — 모자·선크림·얇은 긴팔</li>
+                        <li>바닷가 바람·아침저녁 쌀쌀함 대비 바람막이</li>
+                        <li>해변·연못·페리: 은채는 항상 손잡기/안기</li>
+                        <li>모기 기피제 & 물놀이 후 갈아입을 옷</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist -->
+        <section id="checklist" class="mb-12">
+            <div class="glass p-6 md:p-8 rounded-3xl border border-orange-500/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-2"><span>✅</span> 여행 준비 상황 & 짐 싸기 체크리스트</h2>
+                        <p class="text-xs md:text-sm text-slate-400 mt-1">체크하면 이 브라우저에 자동 저장됩니다.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400">준비 완료율</span>
+                            <div id="progressText" class="text-lg font-black text-orange-300">0%</div>
+                        </div>
+                        <button onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-rose-400 border border-slate-700 px-3 py-1.5 rounded-lg transition no-print">초기화</button>
+                    </div>
+                </div>
+                <div class="w-full bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-800 mb-8">
+                    <div id="progressBar" class="bg-gradient-to-r from-orange-500 to-amber-400 h-full w-0 transition-all duration-500"></div>
+                </div>
+                <div id="checklistGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- Phrasebook -->
+        <section id="phrasebook" class="mb-12">
+            <div class="glass p-6 md:p-8 rounded-3xl border border-orange-500/30">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2"><span>🗣️</span> 식당 · 렌터카 · 유아 동반 필수 소통 카드</h2>
+                    <p class="text-xs md:text-sm text-slate-400 mt-1">카드를 누르면 한자가 복사돼요. 직원에게 화면을 보여주세요!</p>
+                </div>
+                <div id="phraseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- Photo credits -->
+        <section class="mb-4 glass-card rounded-2xl p-4 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+            <div class="font-bold text-slate-300 mb-1">📷 사진 출처</div>
+            <p class="mb-2">일정 사진은 Wikimedia Commons의 공개 라이선스 사진입니다. 저작자와 라이선스는 각 파일 페이지에서 확인할 수 있어요. 사진을 불러오지 못하면 아이콘으로 대신 보여줍니다.</p>
+            <ul id="creditList" class="flex flex-wrap gap-x-3 gap-y-1"></ul>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="scheduleModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <h3 id="modalTitle" class="text-lg font-bold text-white">일정 추가</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl" aria-label="닫기">✕</button>
+            </div>
+            <form id="scheduleForm" onsubmit="saveScheduleItem(event)" class="space-y-4 text-xs">
+                <input type="hidden" id="editItemId" value="">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="itemDay" class="block text-slate-400 mb-1 font-semibold">여행 일자</label>
+                        <select id="itemDay" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500">
+                            <option value="1">1일차 (2/24 수)</option>
+                            <option value="2">2일차 (2/25 목)</option>
+                            <option value="3">3일차 (2/26 금)</option>
+                            <option value="4">4일차 (2/27 토)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="itemCategory" class="block text-slate-400 mb-1 font-semibold">카테고리</label>
+                        <select id="itemCategory" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500">
+                            <option value="flight">✈️ 비행/항공</option>
+                            <option value="food">🍱 식사/유아식</option>
+                            <option value="spot">🚂 관광/체험</option>
+                            <option value="toddler">👶 걸음마/낮잠</option>
+                            <option value="move">🚗 이동/교통</option>
+                            <option value="hotel">🏨 숙소/쇼핑</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="itemTime" class="block text-slate-400 mb-1 font-semibold">시간대</label>
+                        <input type="text" id="itemTime" required placeholder="09:30 ~ 11:30" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div>
+                        <label for="itemTitle" class="block text-slate-400 mb-1 font-semibold">장소 / 활동명</label>
+                        <input type="text" id="itemTitle" required placeholder="장소 또는 활동명" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="itemDesc" class="block text-slate-400 mb-1 font-semibold">상세 동선 및 내용</label>
+                    <textarea id="itemDesc" rows="3" required placeholder="동선 및 활동 세부 내용을 입력하세요." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500"></textarea>
+                </div>
+                <div>
+                    <label for="itemKidsTip" class="block text-amber-300 mb-1 font-semibold">💡 은찬(7세) & 은채(18개월) 키즈 케어 포인트 (선택)</label>
+                    <input type="text" id="itemKidsTip" placeholder="유아식, 낮잠, 유모차 동선 등" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-amber-200 focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label for="itemBudget" class="block text-emerald-300 mb-1 font-semibold">💰 예산 메모 (선택)</label>
+                    <textarea id="itemBudget" rows="2" placeholder="예: 입장료 약 900 NT$" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-emerald-200 focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">취소</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold shadow-lg">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="glass border-t border-white/5 py-8 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-6 text-center text-xs text-slate-400">
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 font-semibold">
+                <a href="index.html" class="whitespace-nowrap hover:text-orange-300 transition">EmStudio Home</a>
+                <a href="kaohsiung-kids-cards.html" class="whitespace-nowrap hover:text-orange-300 transition">7세 카드뉴스&퀴즈</a>
+                <a href="#flight" class="whitespace-nowrap hover:text-orange-300 transition">항공권 일정</a>
+                <a href="#itinerary" class="whitespace-nowrap hover:text-orange-300 transition">타임라인</a>
+                <a href="#transport" class="whitespace-nowrap hover:text-orange-300 transition">교통 가이드</a>
+                <a href="#rentacar" class="whitespace-nowrap hover:text-orange-300 transition">컨딩 렌터카</a>
+            </div>
+            <p>© 2026 EmStudio. Kaohsiung Family Trip Dashboard (3N4D, Feb 2027).</p>
+        </div>
+    </footer>
+
+    <script>
+        // ---------- 사진 (Wikimedia Commons) ----------
+        function commonsImg(file, width) {
+            return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + (width || 400);
+        }
+        function commonsPage(file) {
+            return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g, '_'));
+        }
+        const IMG = {
+            plane: "HL8294 - T'Way Air - Boeing 737-8Q8(WL) - ICN (16557507037).jpg",
+            airportMrt: 'R4 Kaohsiung International Airport Station 20240814.jpg',
+            airport: 'Kaohsiung Airport Terminal.jpg',
+            dome: 'Dome of Light at Formosa Boulevard Station 2021-07-18.jpg',
+            liuhe: 'Kaohsiung Liuhe Night Street Market 2.jpg',
+            aquarium: 'Entrance to the National Museum of Marine Biology and Aquarium.jpg',
+            whalePlaza: '國立海洋生物博物館 鯨魚親水廣場 2008-10-14.jpg',
+            nanwan: 'Nanwan (South Bay).jpg',
+            kentingBeach: 'Kenting beach.jpg',
+            eluanbi: 'Eluanbi Lighthouse, Kenting National Park, Pingtung County, Taiwan.jpg',
+            hamasen: 'Hamasen Museum of Taiwan Railway front view 20190819.jpg',
+            gushanFerry: '鼓山輪渡站.JPG',
+            cijin: 'Cijin Island, Kaohsiung (52831678391).jpg',
+            lrt: '環狀輕軌列車於C2站 4.JPG',
+            lrtBridge: '2017-06-23 Kaohsiung LRT Love River Bridge.jpg',
+            loveRiver: 'Kaohsiung-Love-River.jpg',
+            pagoda: 'Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-01.jpg'
+        };
+
+        // ---------- 기본 일정 ----------
+        const defaultItinerary = [
+            // Day 1 (2/24 수)
+            {
+                id: 'ev_1_1', day: 1, time: '13:25 ~ 15:55', category: 'flight',
+                categoryLabel: '✈️ 출국 비행 (TW671)',
+                title: '🛫 인천(ICN) 출발 → 가오슝(KHH) 도착',
+                desc: '트리니티항공 TW671 직항 3시간 30분. 보잉 737 MAX, 3-3 좌석(앞뒤 74cm), 가벼운 식사 사전 주문(유료), USB 단자. 10:25까지 인천공항 도착(터미널은 예약 확인), 유모차는 게이트에서 맡기기.',
+                kidsTip: '은채: 이착륙 때 빨대컵 물·떡뻥으로 귀 통증 예방. 은찬: 창가 자리에서 비행기 구경 + 카드뉴스 퀴즈 복습.',
+                budget: '항공권: 예약 금액 기입\n(성인 2 · 소아 1 · 유아 1)',
+                images: ['plane']
+            },
+            {
+                id: 'ev_1_2', day: 1, time: '15:55 ~ 17:00', category: 'move',
+                categoryLabel: '🛂 입국 & MRT',
+                title: '가오슝 공항 입국 → MRT 레드라인 탑승',
+                desc: '입국심사·수하물·유모차 수령 후 지하 MRT 공항역(R4)으로 바로 연결. 교통카드(아이패스/이지카드) 구매·충전 후 레드라인으로 메이리다오(R10) 또는 가오슝역(R11)까지 약 16~18분.',
+                kidsTip: '공항 화장실에서 기저귀 교체 후 이동. 은찬이는 빨간 레드라인 열차 앞에서 인증샷!',
+                budget: '교통카드 보증금·충전: 현장 확인\nMRT 성인 편도 약 30~35 NT$',
+                images: ['airportMrt', 'airport']
+            },
+            {
+                id: 'ev_1_3', day: 1, time: '17:00 ~ 17:45', category: 'hotel',
+                categoryLabel: '🏨 숙소 체크인',
+                title: '가오슝역·메이리다오역 인근 숙소 체크인 (숙소 미정)',
+                desc: '레드·오렌지라인이 만나는 메이리다오역이나 가오슝역 근처로 잡으면 공항·하마싱·연지담 모두 갈아타기 쉬워요. 패밀리룸 또는 엑스트라 베드, 아기 침대 요청.',
+                kidsTip: '침대 가드 또는 아기 침대(baby cot) 미리 요청. 짐 풀고 은채 간식 타임.',
+                budget: '숙박비(3박): 예약 후 기입',
+                images: []
+            },
+            {
+                id: 'ev_1_4', day: 1, time: '18:00 ~ 18:30', category: 'spot',
+                categoryLabel: '🌈 무료 관람',
+                title: '메이리다오역 ‘빛의 돔’',
+                desc: '레드·오렌지라인 환승역 지하 광장의 거대한 스테인드글라스 천장. 역 안이라 비가 와도 OK, 무료.',
+                kidsTip: '은찬이와 천장 색깔 찾기 놀이. 은채는 넓은 지하 광장에서 아장아장 산책(인파 주의).',
+                budget: '무료',
+                images: ['dome']
+            },
+            {
+                id: 'ev_1_5', day: 1, time: '18:30 ~ 20:00', category: 'food',
+                categoryLabel: '🏮 저녁 & 야시장',
+                title: '류허 야시장 저녁 (메이리다오역 바로 옆)',
+                desc: '역에서 걸어서 바로 가는 야시장. 파파야 우유, 고구마볼, 지파이, 해산물 꼬치 등. 영업 요일·시간은 현지에서 한 번 더 확인 (일정상 수요일 저녁).',
+                kidsTip: '은채: 고구마볼·계란빵·바나나. 은찬: 파파야 우유 첫 도전! 인파가 많으면 입구 쪽만 짧게.',
+                budget: '야시장 저녁·간식: 약 800~1,000 NT$',
+                images: ['liuhe']
+            },
+            // Day 2 (2/25 목) — 컨딩 렌터카
+            {
+                id: 'ev_2_1', day: 2, time: '07:30 ~ 09:30', category: 'move',
+                categoryLabel: '🚗 렌터카 출발',
+                title: '렌터카 인수 → 처청(해양생물박물관)으로 이동',
+                desc: '숙소 근처 지점에서 차량·카시트 2개 인수(국제운전면허증 + 한국 면허증 원본 + 여권 + 신용카드). 고속도로 경유 약 1시간 30분~2시간. 출발 전 주유량·eTag·차량 흠집 사진 기록.',
+                kidsTip: '은채는 카시트에서 아침 낮잠 유도. 은찬이는 차창 밖 바다·풍력발전기 찾기.',
+                budget: '렌트비(1일)+보험: 약 2,500~3,500 NT$\n주유·통행료: 약 800~1,200 NT$\n(차종·업체별로 다름)',
+                images: []
+            },
+            {
+                id: 'ev_2_2', day: 2, time: '09:30 ~ 12:30', category: 'spot',
+                categoryLabel: '🐋 수족관',
+                title: '국립해양생물박물관 (처청)',
+                desc: '해저 터널, 벨루가, 펭귄, 대형 수조가 있는 대규모 수족관. 보통 09:00~17:00 운영, 화요일 휴관(방학·공휴일 예외)이라 목요일 방문은 OK. 온라인 예매가 현장보다 저렴하다는 안내가 있어요.',
+                kidsTip: '은찬: 해저 터널에서 상어 찾기. 은채: 낮은 수조 앞에서 물고기 손가락 따라가기. 실내라 햇볕 걱정 없음.',
+                budget: '성인 2: 약 840~900 NT$ (온라인/현장)\n어린이: 키·나이 기준 할인·무료 확인',
+                images: ['aquarium', 'whalePlaza']
+            },
+            {
+                id: 'ev_2_3', day: 2, time: '12:30 ~ 13:30', category: 'food',
+                categoryLabel: '🍜 점심',
+                title: '헝춘 옛 마을 또는 컨딩 대로 근처 점심',
+                desc: '수족관에서 남쪽으로 내려가며 헝춘(恆春)이나 컨딩 대로 쪽 식당에서 점심. 주차가 쉬운 곳으로 고르기.',
+                kidsTip: '은채: 볶음밥·계란 요리 덜어 주기 (싱겁게 요청 카드). 차에 타기 전 기저귀 교체.',
+                budget: '점심: 약 800~1,200 NT$',
+                images: []
+            },
+            {
+                id: 'ev_2_4', day: 2, time: '13:45 ~ 15:00', category: 'toddler',
+                categoryLabel: '🏖️ 해변 산책',
+                title: '남만(南灣) 해변 모래놀이',
+                desc: '컨딩 가는 길에 있는 넓은 모래 해변. 2월은 수영보다 발 담그기·모래놀이 위주. 파도가 셀 수 있으니 물가에서 멀리 떨어지지 않기.',
+                kidsTip: '모래놀이 장난감·물티슈·여벌 옷 준비. 은채는 모자+선크림 필수.',
+                budget: '무료 (주차비 별도 가능)',
+                images: ['nanwan', 'kentingBeach']
+            },
+            {
+                id: 'ev_2_5', day: 2, time: '15:15 ~ 16:15', category: 'spot',
+                categoryLabel: '🗼 대만 최남단',
+                title: '어롼비 등대 공원 (鵝鑾鼻)',
+                desc: '대만 남쪽 끝의 하얀 등대가 있는 공원. 잔디밭과 바다 전망 산책로. 입장료·운영시간은 출발 전 확인.',
+                kidsTip: '은찬: “대만 맨 아래 끝까지 왔다!” 인증샷. 산책로는 유모차보다 아기띠가 편할 수 있어요.',
+                budget: '입장료: 소액 (현장 확인)',
+                images: ['eluanbi']
+            },
+            {
+                id: 'ev_2_6', day: 2, time: '16:30 ~ 19:00', category: 'move',
+                categoryLabel: '🚗 가오슝 복귀',
+                title: '가오슝 복귀 · 주유 후 차량 반납 · 숙소 근처 저녁',
+                desc: '약 2시간~2시간 30분. 반납 전 주유(95無鉛 加滿). 시내 정체 고려해 늦지 않게 출발. 저녁은 숙소 근처에서 간단히.',
+                kidsTip: '은채·은찬 모두 돌아오는 차에서 낮잠 가능성 높음 — 저녁 일찍 먹고 일찍 쉬기.',
+                budget: '저녁: 약 800 NT$',
+                images: []
+            },
+            // Day 3 (2/26 금) — 기차 데이
+            {
+                id: 'ev_3_1', day: 3, time: '09:00 ~ 09:30', category: 'move',
+                categoryLabel: '🚇 오렌지라인',
+                title: 'MRT 메이리다오(O5) → 시즈완(O1)',
+                desc: '오렌지라인 종점 시즈완역에서 내리면 하마싱 철도문화원과 경전철 하마싱역이 바로 옆.',
+                kidsTip: '은찬이에게 레드라인·오렌지라인 노선도 보여주며 갈아타기 미션!',
+                budget: 'MRT: 약 30 NT$ × 성인 2',
+                images: []
+            },
+            {
+                id: 'ev_3_2', day: 3, time: '09:30 ~ 11:30', category: 'spot',
+                categoryLabel: '🚂 기차 & 걸음마존',
+                title: '하마싱 철도문화원 & 하마싱 대만철도관',
+                desc: '옛 항구 화물 선로를 살린 넓은 철도 공원(옛 기관차·신호기). 바로 옆 대만철도관(유료)에는 대만 철도를 축소한 대형 모형 기차 디오라마가 있어요. 철도관 운영시간·요금은 출발 전 확인.',
+                kidsTip: '은찬이 최애 코스 예상! 은채는 선로 공원 잔디에서 걸음마 (선로 턱 주의).',
+                budget: '철도관 입장료: 현장 확인\n철도문화원(야외): 무료',
+                images: ['hamasen']
+            },
+            {
+                id: 'ev_3_3', day: 3, time: '11:30 ~ 14:00', category: 'spot',
+                categoryLabel: '⛴️ 페리 & 섬',
+                title: '구산 선착장 → 페리 → 치진섬 (해산물 점심 & 해변)',
+                desc: '시즈완역에서 걸어서 약 6분 거리 구산 선착장에서 페리 탑승. 치진 옛거리에서 해산물 점심 후 치진 해변 산책. 교통카드로 탑승 가능.',
+                kidsTip: '배에서는 은채 꼭 안고 타기(유모차 접기). 은찬: 큰 화물선 구경. 해산물은 매운 양념 빼고.',
+                budget: '페리 왕복: 성인 약 30 NT$×2×2\n(6세 이하 무료, 교통카드 할인)\n점심: 약 1,000~1,500 NT$',
+                images: ['gushanFerry', 'cijin']
+            },
+            {
+                id: 'ev_3_4', day: 3, time: '14:00 ~ 15:30', category: 'toddler',
+                categoryLabel: '😴 낮잠 골든타임',
+                title: '페리 복귀 → 보얼(駁二) 예술특구 산책',
+                desc: '옛 항구 창고를 예술 공간으로 바꾼 곳. 넓은 광장과 조형물, 카페가 있어 쉬어 가기 좋아요.',
+                kidsTip: '은채는 유모차 낮잠, 은찬이는 대형 조형물 사이 산책. 카페에서 부모님 휴식.',
+                budget: '카페·간식: 약 400 NT$',
+                images: []
+            },
+            {
+                id: 'ev_3_5', day: 3, time: '15:30 ~ 16:30', category: 'spot',
+                categoryLabel: '🚋 경전철 체험',
+                title: '하마싱역에서 환상 경전철 타기 → 아이허 방향',
+                desc: '하마싱역(노선 끝)에서 출발해 항구와 아이허(사랑의 강)를 따라 몇 정거장 탑승. 정류장에서 충전하는 장면도 관찰. 이후 숙소에서 잠시 휴식.',
+                kidsTip: '은찬: 맨 앞 칸 창가에서 선로 보기. 저상 차량이라 유모차 그대로 탑승.',
+                budget: '경전철: 약 30 NT$ × 성인 2',
+                images: ['lrt', 'lrtBridge']
+            },
+            {
+                id: 'ev_3_6', day: 3, time: '18:30 ~ 20:00', category: 'food',
+                categoryLabel: '🌉 마지막 밤',
+                title: '아이허(愛河) 강변 야경 & 저녁',
+                desc: '강변 산책로와 다리 조명이 예쁜 곳. 2027 가오슝 등불축제가 이 시기에 열리면 함께 관람(원소절 2/20 전후 개최 여부·기간은 발표 후 확인).',
+                kidsTip: '강가 난간 주변은 은채 손 꼭 잡기. 바람이 불 수 있으니 얇은 겉옷.',
+                budget: '저녁: 약 1,200 NT$',
+                images: ['loveRiver']
+            },
+            // Day 4 (2/27 토)
+            {
+                id: 'ev_4_1', day: 4, time: '08:30 ~ 09:30', category: 'hotel',
+                categoryLabel: '🍳 조식 & 체크아웃',
+                title: '호텔 조식 · 체크아웃 · 짐 보관',
+                desc: '체크아웃 후 프런트에 짐을 맡기고 가볍게 출발. 기념품·간식 무게 미리 확인.',
+                kidsTip: '비행기에서 쓸 은채 간식·기저귀·여벌 옷은 기내 가방으로 분리.',
+                budget: '',
+                images: []
+            },
+            {
+                id: 'ev_4_2', day: 4, time: '10:00 ~ 11:30', category: 'spot',
+                categoryLabel: '🐉 행운의 탑',
+                title: '연지담(蓮池潭) 용호탑',
+                desc: '용의 입으로 들어가 호랑이 입으로 나오면 행운이 온다는 쌍둥이 탑. 입장 무료. 지그재그 다리를 건너가요. 보수 공사 여부는 방문 전 확인. 숙소에서 택시가 가장 편해요.',
+                kidsTip: '탑 안 계단은 은채 아기띠. 연못가 난간 주의. 은찬: 용 입 → 호랑이 입 순서 미션!',
+                budget: '입장 무료 · 택시 왕복 약 500~700 NT$',
+                images: ['pagoda']
+            },
+            {
+                id: 'ev_4_3', day: 4, time: '12:00 ~ 13:30', category: 'food',
+                categoryLabel: '🍱 점심 & 짐 찾기',
+                title: '숙소 근처 점심 → 짐 찾기',
+                desc: '마지막 대만 점심. 숙소로 돌아와 짐을 찾고 공항 갈 준비.',
+                kidsTip: '은채는 점심 후 공항 가는 MRT에서 짧은 낮잠 가능.',
+                budget: '점심: 약 1,000 NT$',
+                images: []
+            },
+            {
+                id: 'ev_4_4', day: 4, time: '13:30 ~ 14:00', category: 'move',
+                categoryLabel: '🚇 공항 이동',
+                title: 'MRT 레드라인 → 가오슝 공항역(R4)',
+                desc: '메이리다오/가오슝역에서 약 16~18분. 14:00 공항 도착 목표(출발 3시간 전). 228 연휴 시작일이라 붐빌 수 있어요.',
+                kidsTip: '큰 짐이 많으면 택시도 고려. 남은 교통카드 잔액은 공항 편의점에서 사용.',
+                budget: 'MRT: 약 35 NT$ × 성인 2',
+                images: ['airportMrt']
+            },
+            {
+                id: 'ev_4_5', day: 4, time: '17:00 ~ 20:45', category: 'flight',
+                categoryLabel: '✈️ 귀국 비행 (TW672)',
+                title: '🛫 가오슝(KHH) 출발 → 인천(ICN) 20:45 도착',
+                desc: '트리니티항공 TW672 직항 2시간 45분. 인천 도착 후 수하물·유모차 수령, 귀가.',
+                kidsTip: '이착륙 빨대컵 물 제공. 기내에서 은채 잠옷으로 갈아입히면 집 도착 후 바로 재우기 편해요.',
+                budget: '',
+                images: ['plane']
+            }
+        ];
+
+        // 지도 좌표 (대략적 위치)
+        const mapData = {
+            '1': [
+                { lat: 22.5771, lng: 120.3504, title: '가오슝 국제공항', info: '입국 · MRT 공항역(R4)', seq: 1 },
+                { lat: 22.6314, lng: 120.3019, title: '메이리다오역 빛의 돔', info: '숙소 추천 지역 · 빛의 돔', seq: 2 },
+                { lat: 22.6327, lng: 120.2988, title: '류허 야시장', info: '저녁 & 간식', seq: 3 }
+            ],
+            '2': [
+                { lat: 22.6393, lng: 120.3022, title: '가오슝역 인근', info: '렌터카 인수', seq: 1 },
+                { lat: 22.0459, lng: 120.6979, title: '국립해양생물박물관', info: '수족관', seq: 2 },
+                { lat: 21.9588, lng: 120.7633, title: '남만 해변', info: '모래놀이', seq: 3 },
+                { lat: 21.9022, lng: 120.8527, title: '어롼비 등대', info: '대만 최남단 등대', seq: 4 }
+            ],
+            '3': [
+                { lat: 22.6213, lng: 120.2818, title: '하마싱 철도문화원', info: '철도 공원 · 대만철도관', seq: 1 },
+                { lat: 22.6194, lng: 120.2748, title: '구산 선착장', info: '치진행 페리', seq: 2 },
+                { lat: 22.6130, lng: 120.2678, title: '치진섬', info: '해산물 점심 · 해변', seq: 3 },
+                { lat: 22.6204, lng: 120.2840, title: '보얼 예술특구', info: '산책 · 낮잠', seq: 4 },
+                { lat: 22.6255, lng: 120.2885, title: '아이허 강변', info: '야경 & 저녁', seq: 5 }
+            ],
+            '4': [
+                { lat: 22.6806, lng: 120.2930, title: '연지담 용호탑', info: '용의 입 → 호랑이 입', seq: 1 },
+                { lat: 22.6393, lng: 120.3022, title: '가오슝역 인근', info: '짐 찾기', seq: 2 },
+                { lat: 22.5771, lng: 120.3504, title: '가오슝 국제공항', info: '출국', seq: 3 }
+            ]
+        };
+
+        const STORE_ITIN = 'emstudio_kaohsiung_itinerary_v1';
+        const CHK_PREFIX = 'chk_khh_';
+
+        let itineraryData = [];
+        let currentTab = 'all';
+        const expandedItemIds = new Set();
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function imgFallback(imgEl) {
+            const wrap = imgEl.parentElement;
+            if (!wrap) return;
+            wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-slate-500 text-lg">📷</div>';
+            wrap.style.borderStyle = 'dashed';
+        }
+
+        function imgTag(key, width) {
+            const file = IMG[key];
+            if (!file) return '<div class="w-full h-full flex items-center justify-center text-slate-500 text-lg">📷</div>';
+            return `<img src="${commonsImg(file, width)}" alt="" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
+        }
+
+        function loadItinerary() {
+            let saved = null;
+            try { saved = localStorage.getItem(STORE_ITIN); } catch (e) { saved = null; }
+            if (saved) {
+                try { itineraryData = JSON.parse(saved); }
+                catch (e) { itineraryData = JSON.parse(JSON.stringify(defaultItinerary)); }
+            } else {
+                itineraryData = JSON.parse(JSON.stringify(defaultItinerary));
+            }
+            renderTimeline();
+        }
+
+        function saveItineraryState() {
+            try { localStorage.setItem(STORE_ITIN, JSON.stringify(itineraryData)); } catch (e) { /* 저장 불가 환경 */ }
+            renderTimeline();
+        }
+
+        function toggleItemDetail(itemId) {
+            if (expandedItemIds.has(itemId)) expandedItemIds.delete(itemId); else expandedItemIds.add(itemId);
+            renderTimeline();
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timelineContainer');
+            const daysToShow = currentTab === 'all' ? [1, 2, 3, 4] : [parseInt(currentTab, 10)];
+            const dayMeta = {
+                1: { title: '1일차 — 2월 24일 (수)', sub: '인천 13:25 출발 → 가오슝 15:55 도착 → MRT → 빛의 돔 → 류허 야시장', badge: 'TW671 출국' },
+                2: { title: '2일차 — 2월 25일 (목)', sub: '렌터카 → 해양생물박물관 → 헝춘 점심 → 남만 해변 → 어롼비 등대 → 가오슝 복귀', badge: '컨딩 렌터카 당일치기' },
+                3: { title: '3일차 — 2월 26일 (금)', sub: '하마싱 철도문화원 → 페리 타고 치진섬 → 보얼 예술특구 → 경전철 → 아이허 야경', badge: '은찬이 기차 데이' },
+                4: { title: '4일차 — 2월 27일 (토)', sub: '체크아웃 → 연지담 용호탑 → 점심 → MRT 공항 → 17:00 출발 · 20:45 인천 도착', badge: 'TW672 귀국' }
+            };
+            let html = '';
+            daysToShow.forEach(dayNum => {
+                const meta = dayMeta[dayNum];
+                const dayItems = itineraryData.filter(item => item.day === dayNum);
+                html += `
+                    <div class="glass p-5 md:p-6 rounded-2xl border border-slate-700/80 mb-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-orange-500 text-white font-black flex items-center justify-center text-sm shadow-md shrink-0">${dayNum}일</span>
+                                <div>
+                                    <h3 class="text-base md:text-lg font-bold text-white">${meta.title}</h3>
+                                    <p class="text-xs text-slate-400">${meta.sub}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-semibold text-orange-200 px-3 py-1 bg-orange-950/50 rounded-full border border-orange-800">${meta.badge}</span>
+                                <button onclick="openAddModalForDay(${dayNum})" class="text-xs bg-slate-800 hover:bg-slate-700 text-orange-200 px-2.5 py-1 rounded-lg border border-slate-700 transition no-print">+ 추가</button>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mt-5">`;
+                if (dayItems.length === 0) {
+                    html += `<div class="text-center py-6 text-xs text-slate-500">등록된 일정이 없습니다. [+ 추가] 버튼으로 새 일정을 등록해 보세요.</div>`;
+                }
+                dayItems.forEach(item => {
+                    let catBorder = 'border-slate-800';
+                    let timeColor = 'text-slate-400';
+                    if (item.category === 'flight') { catBorder = 'border-sky-500/40 bg-sky-950/10'; timeColor = 'text-sky-400 font-bold'; }
+                    else if (item.category === 'food') { catBorder = 'border-amber-500/30'; timeColor = 'text-amber-400 font-bold'; }
+                    else if (item.category === 'toddler') { catBorder = 'border-indigo-500/40 bg-indigo-950/10'; timeColor = 'text-indigo-400 font-bold'; }
+                    else if (item.category === 'move') { catBorder = 'border-emerald-500/30'; timeColor = 'text-emerald-400 font-bold'; }
+
+                    const images = (item.images || []).filter(k => IMG[k]);
+                    const isExpanded = expandedItemIds.has(item.id);
+                    const thumbStrip = images.length ? `
+                        <div class="flex gap-1.5 mt-2">
+                            ${images.map(k => `<div class="w-14 h-14 rounded-lg overflow-hidden border border-slate-700 flex-shrink-0 bg-slate-800">${imgTag(k, 160)}</div>`).join('')}
+                        </div>` : '';
+                    const bigGallery = images.length ? `
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            ${images.map(k => `<div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-800 h-28 sm:h-36">${imgTag(k, 640)}</div>`).join('')}
+                        </div>` : '';
+
+                    html += `
+                        <div class="flex gap-3 md:gap-4 items-start group">
+                            <div class="w-16 md:w-28 text-[11px] md:text-xs font-mono ${timeColor} pt-1 flex-shrink-0">${esc(item.time)}</div>
+                            <div class="bg-slate-900/90 p-4 rounded-2xl border ${catBorder} flex-grow min-w-0 transition hover:border-orange-500/50 cursor-pointer" onclick="toggleItemDetail('${esc(item.id)}')">
+                                <div class="flex flex-col md:flex-row gap-4 w-full">
+                                    <div class="flex-grow min-w-0">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                                                <span class="text-xs font-bold text-white">${esc(item.title)}</span>
+                                                ${item.categoryLabel ? `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">${esc(item.categoryLabel)}</span>` : ''}
+                                            </div>
+                                            <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition no-print">
+                                                <button onclick="event.stopPropagation(); editScheduleItem('${esc(item.id)}')" class="text-[11px] text-orange-300 hover:text-orange-200 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">✏️ 수정</button>
+                                                <button onclick="event.stopPropagation(); deleteScheduleItem('${esc(item.id)}')" class="text-[11px] text-rose-400 hover:text-rose-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700" aria-label="삭제">🗑️</button>
+                                            </div>
+                                        </div>
+                                        ${isExpanded ? `
+                                            ${bigGallery}
+                                            <p class="text-xs text-slate-300 leading-relaxed mb-2">${esc(item.desc)}</p>
+                                            ${item.kidsTip ? `<div class="bg-slate-950/60 p-2.5 rounded-xl border border-amber-500/20 text-[11px] text-amber-300 flex items-start gap-1.5"><span>👶</span><span><strong>키즈 케어 팁:</strong> ${esc(item.kidsTip)}</span></div>` : ''}
+                                        ` : `
+                                            <p class="text-xs text-slate-300 leading-relaxed mb-1 line-clamp-2">${esc(item.desc)}</p>
+                                            ${thumbStrip}
+                                        `}
+                                        <div class="text-[10px] text-slate-500 mt-2 no-print">${isExpanded ? '🔼 접기' : '🔽 자세히 보기 (사진 · 상세 설명)'}</div>
+                                    </div>
+                                    ${item.budget ? `
+                                    <div class="md:w-52 flex-shrink-0 bg-slate-950/40 p-3 rounded-xl border border-slate-700 flex flex-col justify-center">
+                                        <div class="font-bold text-emerald-400 text-[11px] mb-1.5">💰 4인 가족 예산 메모</div>
+                                        <div class="text-[11px] text-slate-300 leading-relaxed break-keep" style="white-space: pre-wrap;">${esc(item.budget)}</div>
+                                    </div>` : ''}
+                                </div>
+                            </div>
+                        </div>`;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // ---------- 지도 ----------
+        const mapInstances = [];
+        const DAY_COLORS = { '1': '#0ea5e9', '2': '#10b981', '3': '#8b5cf6', '4': '#f59e0b' };
+
+        function renderMap(dayId) {
+            const container = document.getElementById('mapViewContainer');
+            if (typeof L === 'undefined') { container.classList.add('hidden'); return; }
+            container.classList.remove('hidden');
+            mapInstances.forEach(m => m.remove());
+            mapInstances.length = 0;
+            if (dayId === 'all') {
+                container.innerHTML = `
+                    <div class="mb-2 text-sm font-bold text-orange-200">🗺️ 4일 전체 코스 (한눈에 보기)</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${[1, 2, 3, 4].map(d => `<div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-800 p-2"><div class="text-xs font-bold text-center mb-1 text-slate-300">${d}일차 동선</div><div id="map-day-${d}" class="w-full h-48 rounded-lg z-0 relative"></div></div>`).join('')}
+                    </div>`;
+                [1, 2, 3, 4].forEach(d => initLeafletMap(`map-day-${d}`, String(d), false));
+            } else {
+                container.innerHTML = `
+                    <div class="mb-2 text-sm font-bold text-orange-200">🗺️ ${dayId}일차 동선</div>
+                    <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-800 p-2">
+                        <div id="map-single" class="w-full h-64 md:h-80 rounded-lg z-0 relative"></div>
+                    </div>`;
+                initLeafletMap('map-single', dayId, true);
+            }
+        }
+
+        function initLeafletMap(elementId, day, isSingle) {
+            const places = mapData[day];
+            if (!places || !places.length) return;
+            const map = L.map(elementId, { zoomControl: isSingle, dragging: true, touchZoom: true, scrollWheelZoom: false });
+            mapInstances.push(map);
+            L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=kr&x={x}&y={y}&z={z}', {
+                attribution: '&copy; <a href="https://www.google.com/maps">Google Maps</a>'
+            }).addTo(map);
+            const color = DAY_COLORS[day] || '#f97316';
+            const polyline = L.polyline(places.map(p => [p.lat, p.lng]), { color, weight: 3, dashArray: '5, 5' }).addTo(map);
+            map.fitBounds(polyline.getBounds(), { padding: [20, 20] });
+            setTimeout(() => { map.invalidateSize(); map.fitBounds(polyline.getBounds(), { padding: [20, 20] }); }, 100);
+            places.forEach(p => {
+                const icon = L.divIcon({
+                    html: `<div style="background-color:${color};color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.3);font-size:12px;">${p.seq}</div>`,
+                    className: '', iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -12]
+                });
+                const popup = `
+                    <div style="text-align:center;min-width:140px;padding-bottom:4px;">
+                        <strong style="color:#0f172a;font-size:14px;display:block;margin-bottom:2px;">${p.title}</strong>
+                        <div style="color:#475569;font-size:11px;margin-bottom:8px;">${p.info}</div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.title + ' 가오슝')}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#ea580c;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:11px;font-weight:bold;width:100%;box-sizing:border-box;">🗺️ 구글 맵에서 보기</a>
+                    </div>`;
+                L.marker([p.lat, p.lng], { icon }).bindPopup(popup).addTo(map);
+            });
+        }
+
+        function changeDayTab(tabKey) {
+            currentTab = tabKey;
+            document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('active'); btn.classList.add('text-slate-400'); });
+            const activeBtn = document.getElementById('tab-' + tabKey);
+            if (activeBtn) { activeBtn.classList.add('active'); activeBtn.classList.remove('text-slate-400'); }
+            renderTimeline();
+            renderMap(tabKey);
+        }
+
+        // ---------- 일정 편집 ----------
+        function showModal() {
+            const m = document.getElementById('scheduleModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function openAddModal() {
+            document.getElementById('modalTitle').innerText = '새 여행 일정 추가';
+            document.getElementById('scheduleForm').reset();
+            document.getElementById('editItemId').value = '';
+            document.getElementById('itemDay').value = currentTab === 'all' ? '1' : currentTab;
+            showModal();
+        }
+        function openAddModalForDay(dayNum) {
+            openAddModal();
+            document.getElementById('itemDay').value = String(dayNum);
+        }
+        function editScheduleItem(itemId) {
+            const item = itineraryData.find(i => i.id === itemId);
+            if (!item) return;
+            document.getElementById('modalTitle').innerText = '일정 수정';
+            document.getElementById('editItemId').value = item.id;
+            document.getElementById('itemDay').value = String(item.day);
+            document.getElementById('itemCategory').value = item.category || 'spot';
+            document.getElementById('itemTime').value = item.time;
+            document.getElementById('itemTitle').value = item.title;
+            document.getElementById('itemDesc').value = item.desc;
+            document.getElementById('itemKidsTip').value = item.kidsTip || '';
+            document.getElementById('itemBudget').value = item.budget || '';
+            showModal();
+        }
+        function closeModal() {
+            const m = document.getElementById('scheduleModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function timeKey(t) {
+            const m = String(t || '').match(/(\d{1,2}):(\d{2})/);
+            return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
+        }
+        function saveScheduleItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editItemId').value;
+            const day = parseInt(document.getElementById('itemDay').value, 10);
+            const category = document.getElementById('itemCategory').value;
+            const time = document.getElementById('itemTime').value.trim();
+            const title = document.getElementById('itemTitle').value.trim();
+            const desc = document.getElementById('itemDesc').value.trim();
+            const kidsTip = document.getElementById('itemKidsTip').value.trim();
+            const budget = document.getElementById('itemBudget').value.trim();
+            const catLabelMap = { flight: '✈️ 항공/비행', food: '🍱 식사/유아식', spot: '🚂 관광/체험', toddler: '👶 걸음마/낮잠', move: '🚗 이동/교통', hotel: '🏨 숙소/쇼핑' };
+            if (editId) {
+                const idx = itineraryData.findIndex(i => i.id === editId);
+                if (idx !== -1) {
+                    const prev = itineraryData[idx];
+                    const label = prev.category === category && prev.categoryLabel ? prev.categoryLabel : (catLabelMap[category] || '');
+                    itineraryData[idx] = { ...prev, day, category, categoryLabel: label, time, title, desc, kidsTip, budget };
+                }
+            } else {
+                itineraryData.push({ id: 'ev_' + Date.now(), day, category, categoryLabel: catLabelMap[category] || '', time, title, desc, kidsTip, budget, images: [] });
+            }
+            // 같은 날 안에서는 시작 시간 순으로 정렬
+            itineraryData.sort((a, b) => a.day - b.day || timeKey(a.time) - timeKey(b.time));
+            closeModal();
+            saveItineraryState();
+        }
+        function deleteScheduleItem(itemId) {
+            if (confirm('이 일정을 삭제하시겠습니까?')) {
+                itineraryData = itineraryData.filter(i => i.id !== itemId);
+                saveItineraryState();
+            }
+        }
+        function resetItineraryToDefault() {
+            if (confirm('추천 기본 3박 4일 일정으로 복원하시겠습니까? (기존 수정본은 초기화됩니다)')) {
+                itineraryData = JSON.parse(JSON.stringify(defaultItinerary));
+                saveItineraryState();
+            }
+        }
+        function exportItineraryJSON() {
+            const blob = new Blob([JSON.stringify(itineraryData, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'kaohsiung_family_trip_itinerary.json';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+        }
+
+        // ---------- 체크리스트 ----------
+        const CHECKLIST = [
+            { title: '👶 18개월 은채 필수 짐', color: 'amber', items: [
+                ['baby_stroller', '휴대용 유모차 (게이트 위탁) + 아기띠'],
+                ['baby_cup', '빨대컵 & 보온병 (미온수용)'],
+                ['baby_food', '간식 (떡뻥·과자) & 비상용 실온 유아식'],
+                ['baby_diaper', '기저귀 4일분 + 여유분 & 물티슈'],
+                ['baby_clothes', '여벌 옷 (해변·모래놀이용) & 얇은 겉옷'],
+                ['baby_sun', '아기 모자 & 유아용 선크림']
+            ]},
+            { title: '💊 상비약 & 위생', color: 'rose', items: [
+                ['med_fever', '어린이 해열제 2종 (아세트아미노펜/이부프로펜)'],
+                ['med_stomach', '지사제·정장제 & 유산균'],
+                ['med_mosquito', '모기 기피제 & 가려움 패치'],
+                ['med_band', '방수 밴드 · 연고 · 체온계']
+            ]},
+            { title: '📋 서류 & 예약', color: 'sky', items: [
+                ['doc_passport', '4인 가족 여권 (유효기간 6개월 이상)'],
+                ['doc_arrival', '대만 온라인 입국신고서 작성'],
+                ['doc_hotel', '숙소 예약 (가오슝역·메이리다오역 인근, 아기 침대 요청)'],
+                ['doc_insurance', '가족 여행자보험 가입'],
+                ['doc_meal', '기내 식사 사전 주문 (선택, TW671)'],
+                ['doc_travelcard', '트래블카드 대만달러 충전 · 교통카드 계획']
+            ]},
+            { title: '🚗 컨딩 렌터카 준비', color: 'emerald', items: [
+                ['car_idp', '국제운전면허증 발급 (아빠)'],
+                ['car_license', '한국 운전면허증 원본 챙기기'],
+                ['car_booking', '렌터카 예약 (2/25 하루, 보험 포함)'],
+                ['car_seat', '카시트 2개 요청 (은채 카시트 + 은찬 부스터)'],
+                ['car_nav', '구글맵 오프라인 지도 & 차량용 거치대·충전 케이블'],
+                ['car_aquarium', '해양생물박물관 운영일·티켓 확인 (화요일 휴관)']
+            ]},
+            { title: '🎒 은찬이 & 일정 확인', color: 'violet', items: [
+                ['kid_cards', '가오슝 카드뉴스 & 퀴즈 다 풀기'],
+                ['kid_bag', '은찬이 가방: 스티커북·색연필·작은 장난감'],
+                ['plan_lantern', '2027 가오슝 등불축제 일정 확인'],
+                ['plan_hamasen', '하마싱 대만철도관 운영시간 확인'],
+                ['plan_pagoda', '용호탑 보수 공사 여부 확인']
+            ]}
+        ];
+        const CHK_COLOR = {
+            amber: 'border-amber-500/30 text-amber-300', rose: 'border-rose-500/30 text-rose-300', sky: 'border-sky-500/30 text-sky-300',
+            emerald: 'border-emerald-500/30 text-emerald-300', violet: 'border-violet-500/30 text-violet-300'
+        };
+        function renderChecklist() {
+            document.getElementById('checklistGrid').innerHTML = CHECKLIST.map(group => `
+                <div class="bg-slate-900/80 p-5 rounded-2xl border ${CHK_COLOR[group.color]}">
+                    <div class="font-bold text-sm mb-4 pb-2 border-b border-slate-800">${group.title}</div>
+                    <div class="space-y-2.5 text-xs">
+                        ${group.items.map(([id, label]) => `
+                            <div class="flex items-start gap-2">
+                                <input type="checkbox" id="item_${id}" class="checklist-item mt-0.5 rounded bg-slate-800 border-slate-700 text-orange-500 focus:ring-0 w-4 h-4 shrink-0">
+                                <label for="item_${id}" class="text-slate-300 cursor-pointer">${label}</label>
+                            </div>`).join('')}
+                    </div>
+                </div>`).join('');
+        }
+        function updateChecklistProgress() {
+            const boxes = document.querySelectorAll('.checklist-item');
+            if (!boxes.length) return;
+            const checked = Array.from(boxes).filter(cb => cb.checked).length;
+            const pct = Math.round(checked / boxes.length * 100);
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').innerText = pct + '% (' + checked + '/' + boxes.length + ')';
+        }
+        function initChecklist() {
+            document.querySelectorAll('.checklist-item').forEach(cb => {
+                try { cb.checked = localStorage.getItem(CHK_PREFIX + cb.id) === 'true'; } catch (e) { /* 무시 */ }
+                cb.addEventListener('change', () => {
+                    try { localStorage.setItem(CHK_PREFIX + cb.id, cb.checked); } catch (e) { /* 무시 */ }
+                    updateChecklistProgress();
+                });
+            });
+            updateChecklistProgress();
+        }
+        function resetChecklist() {
+            if (confirm('체크리스트를 모두 초기화하시겠습니까?')) {
+                document.querySelectorAll('.checklist-item').forEach(cb => {
+                    cb.checked = false;
+                    try { localStorage.removeItem(CHK_PREFIX + cb.id); } catch (e) { /* 무시 */ }
+                });
+                updateChecklistProgress();
+            }
+        }
+
+        // ---------- 소통 카드 ----------
+        const PHRASES = [
+            ['🪑 아기의자 요청', '請給我兒童座椅', '칭 게이 워 얼통 쭤이 (아기 의자 주세요)'],
+            ['🧂 싱겁게 (아기용)', '請少鹽少油，給寶寶吃', '칭 샤오옌 샤오여우 (아기가 먹어요, 소금·기름 적게)'],
+            ['🌶️ 안 맵게', '不要辣', '부야오 라 (맵지 않게 해 주세요)'],
+            ['🍼 미온수 요청', '請給我溫水', '칭 게이 워 원수이 (따뜻한 물 주세요)'],
+            ['🤱 수유실 위치', '請問哺乳室在哪裡？', '칭원 푸루스 짜이 나리? (수유실 어디예요?)'],
+            ['🚻 화장실 위치', '請問廁所在哪裡？', '칭원 처쒀 짜이 나리? (화장실 어디예요?)'],
+            ['🚗 렌터카 예약', '我有預約租車', '워 여우 위웨 쭈처 (렌터카 예약했어요)'],
+            ['👶 카시트 요청', '我需要兩個兒童安全座椅', '워 쉬야오 량거 얼통 안취안 쭤이 (카시트 2개 필요해요)'],
+            ['⛽ 주유', '95無鉛，加滿', '지우스우 우첸, 쟈만 (95 무연 가득이요)'],
+            ['🅿️ 주차장 위치', '請問停車場在哪裡？', '칭원 팅처창 짜이 나리? (주차장 어디예요?)']
+        ];
+        function renderPhrases() {
+            document.getElementById('phraseGrid').innerHTML = PHRASES.map(([label, zh, ko], i) => `
+                <div data-idx="${i}" class="phrase-card bg-slate-900/90 p-4 rounded-2xl border border-slate-800 hover:border-orange-500/50 cursor-pointer transition group">
+                    <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                        <span>${label}</span>
+                        <span class="group-hover:text-orange-300 transition text-[10px]">복사하기 📋</span>
+                    </div>
+                    <div class="text-lg font-bold text-amber-300 mb-1">${zh}</div>
+                    <div class="text-xs text-slate-400">${ko}</div>
+                </div>`).join('');
+            document.querySelectorAll('.phrase-card').forEach(card => {
+                card.addEventListener('click', () => copyText(PHRASES[card.dataset.idx][1], card));
+            });
+        }
+        function copyText(text, cardEl) {
+            const done = () => {
+                const tip = document.createElement('div');
+                tip.innerText = '✓ 복사되었습니다!';
+                tip.className = 'text-[10px] text-orange-300 font-bold mt-1';
+                cardEl.appendChild(tip);
+                setTimeout(() => tip.remove(), 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, () => {});
+            }
+        }
+
+        // ---------- 사진 출처 ----------
+        function renderCredits() {
+            document.getElementById('creditList').innerHTML = Object.values(IMG).map(f =>
+                `<li><a href="${commonsPage(f)}" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-600 hover:text-slate-200">${esc(f)}</a></li>`
+            ).join('');
+        }
+
+        // ---------- D-Day ----------
+        const DEPARTURE = new Date('2027-02-24T13:25:00+09:00');
+        function updateDDay() {
+            const diff = DEPARTURE - new Date();
+            const set = (id, v) => { document.getElementById(id).innerText = v; };
+            if (diff <= 0) {
+                set('ddayBadge', '여행 진행 중!');
+                ['cntDays', 'cntHours', 'cntMinutes', 'cntSeconds'].forEach(id => set(id, '00'));
+                return;
+            }
+            const days = Math.floor(diff / 86400000);
+            set('ddayBadge', `D-${days}`);
+            set('cntDays', String(days).padStart(2, '0'));
+            set('cntHours', String(Math.floor(diff / 3600000) % 24).padStart(2, '0'));
+            set('cntMinutes', String(Math.floor(diff / 60000) % 60).padStart(2, '0'));
+            set('cntSeconds', String(Math.floor(diff / 1000) % 60).padStart(2, '0'));
+        }
+
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadItinerary();
+            renderMap(currentTab);
+            renderChecklist();
+            initChecklist();
+            renderPhrases();
+            renderCredits();
+            updateDDay();
+            setInterval(updateDDay, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>은찬이의 가오슝 탐험 카드뉴스 & 퀴즈모험 (7세 맞춤) | EmStudio</title>
+    <meta name="description" content="2027년 2월 가오슝 가족여행을 앞두고 7세 은찬이가 미리 배우는 가오슝 카드뉴스와 퀴즈: 트리니티항공, 빛의 돔, 경전철, 하마싱 철도, 치진섬 페리, 용호탑, 해양생물박물관, 컨딩 등대, 야시장, 중국어 회화.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        if (window.tailwind) tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        kids: ['"Jua"', 'cursive', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .font-kids { font-family: 'Jua', cursive, sans-serif; }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop 0.4s ease-out forwards; }
+        /* 사진을 불러오지 못했을 때 보여줄 이모지 그라데이션 박스 */
+        .img-fallback { display: flex; align-items: center; justify-content: center; font-size: 64px; width: 100%; height: 100%; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-orange-500 selection:text-white pb-20">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <a href="eunchan-study.html" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-orange-400 hover:text-orange-300 transition flex items-center gap-1.5 text-xs font-semibold shrink-0">
+                    <i class="fa-solid fa-graduation-cap"></i> 공부방
+                </a>
+                <a href="kaohsiung-trip.html" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i> 대시보드
+                </a>
+                <h1 class="font-kids text-base md:text-xl text-orange-400 flex items-center gap-2 min-w-0">
+                    <span class="truncate">🌴 은찬이의 가오슝 탐험 카드뉴스</span>
+                    <span class="hidden sm:inline text-xs font-sans px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30 shrink-0">7세 눈높이</span>
+                </h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs text-slate-400 hover:text-slate-200 transition px-2 py-1 rounded bg-slate-800">
+                    <i class="fa-solid fa-house mr-1"></i>메인
+                </a>
+                <button id="resetProgressBtn" onclick="resetProgress()" class="text-xs text-rose-400 hover:text-rose-300 transition px-2 py-1 rounded bg-rose-950/40 border border-rose-800/40" title="학습 진척도 초기화">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>초기화
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pt-6">
+
+        <!-- Progress Overview Banner -->
+        <section class="glass-card rounded-2xl p-5 mb-8 border border-orange-500/30 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-orange-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 w-full md:w-auto">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-300 flex items-center justify-center text-3xl shadow-lg shrink-0">
+                        🌴
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="font-kids text-xl text-white">은찬이의 가오슝 탐험 진척도</h2>
+                            <span id="badgeLevel" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-semibold font-sans">
+                                🌟 초보 탐험가
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            2027년 2월 24일 출발! 카드 <span id="totalCardsText">12</span>장을 읽고 퀴즈를 풀면 <span class="text-orange-400 font-bold">가오슝 마스터 배지</span>를 받아요!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-72 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                    <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+                        <span class="text-slate-300">탐험 완료</span>
+                        <span id="progressText" class="text-orange-400 font-kids text-sm">0 / 12 (0%)</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden p-0.5">
+                        <div id="progressBar" class="bg-gradient-to-r from-orange-500 to-amber-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs (counts filled by script) -->
+        <div id="catTabs" class="flex flex-wrap items-center gap-2 mb-6 pb-2"></div>
+
+        <!-- Cards Grid (rendered by script) -->
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Photo credits -->
+        <section class="mt-10 glass-card rounded-2xl p-4 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+            <div class="font-bold text-slate-300 mb-1">📷 사진 출처</div>
+            <p class="mb-2">카드 사진은 Wikimedia Commons의 공개 라이선스 사진입니다. 저작자와 라이선스(CC BY, CC BY-SA 등)는 각 파일 페이지에서 확인할 수 있어요. 사진을 불러오지 못하면 이모지 그림으로 대신 보여줍니다.</p>
+            <ul id="creditList" class="flex flex-wrap gap-x-3 gap-y-1"></ul>
+        </section>
+    </main>
+
+    <!-- Master Celebration Modal -->
+    <div id="masterModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 border-2 border-orange-400 shadow-2xl text-center relative overflow-hidden animate-pop">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-300 to-orange-500 text-slate-950 flex items-center justify-center text-4xl shadow-xl mb-4">
+                👑
+            </div>
+            <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/40">
+                가오슝 탐험 수료증 획득!
+            </span>
+            <h3 class="font-kids text-2xl text-white mt-2 mb-1">
+                축하합니다! 은찬이는 이제 <br><span class="text-amber-400">가오슝 여행 마스터</span>예요!
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed my-3">
+                가오슝 이야기와 퀴즈를 모두 마쳤어요! 이제 엄마·아빠·은채와 함께 신나는 가오슝 여행을 떠나 보세요 🌴✈️
+            </p>
+            <div class="flex flex-wrap gap-2 justify-center mt-5">
+                <button onclick="closeMasterModal()" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-lg shadow-orange-950 transition">
+                    신나게 여행 떠나기! ✈️
+                </button>
+                <a href="kaohsiung-trip.html" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition flex items-center gap-1">
+                    여행 일정표 보기 <i class="fa-solid fa-calendar-days"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'emstudio_kaohsiung_kids_quiz_progress';
+        const MODAL_FLAG = 'kaohsiung_master_modal_shown';
+
+        // Wikimedia Commons 파일 이름 → 썸네일 주소 (Special:FilePath는 실제 파일로 리다이렉트)
+        function commonsImg(file) {
+            return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=800';
+        }
+        function commonsPage(file) {
+            return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g, '_'));
+        }
+
+        const CATEGORIES = {
+            traffic: { label: '비행기 & 기차', icon: 'fa-train' },
+            places:  { label: '신나는 명소', icon: 'fa-map-location-dot' },
+            nature:  { label: '바다 & 동물', icon: 'fa-fish' },
+            food:    { label: '맛있는 음식', icon: 'fa-utensils' },
+            culture: { label: '도시 이야기', icon: 'fa-city' },
+            chinese: { label: '🗣️ 중국어 회화', icon: 'fa-comments' }
+        };
+
+        // 카드 데이터: type 'ox' 는 O/X, 'abcd' 는 4지선다
+        const CARDS = [
+            {
+                id: 1, cat: 'traffic', color: 'sky', emoji: '✈️',
+                img: "HL8294 - T'Way Air - Boeing 737-8Q8(WL) - ICN (16557507037).jpg",
+                tag: '01. 우리가 탈 비행기', caption: '✈️ 트리니티항공 (옛 이름 티웨이항공)',
+                title: '트리니티항공을 타고 가오슝까지!',
+                points: [
+                    '<strong>새 이름</strong>: 티웨이항공이 2026년 가을부터 <span class="text-amber-300 font-bold">‘트리니티항공’</span>이라는 새 이름으로 날아요. (사진은 예전 티웨이 비행기)',
+                    '<strong>가는 날 TW671</strong>: 인천에서 오후 1시 25분에 출발해서 <strong>3시간 30분</strong> 날아가요.',
+                    '<strong>오는 날 TW672</strong>: 가오슝에서 오후 5시에 출발하면 <strong>2시간 45분</strong> 만에 도착! 돌아올 때가 더 빨라요.',
+                    '<strong>귀가 멍멍할 땐</strong>: 침을 꼴깍 삼키거나 물을 마셔요. 은채에게도 물을 챙겨줘요!'
+                ],
+                quiz: {
+                    type: 'abcd', q: '같은 길인데 가오슝에서 돌아오는 비행기가 더 빨리 도착하는 이유는 뭘까요?',
+                    options: ['하늘 높은 곳에서 바람이 비행기를 뒤에서 밀어줘서', '돌아올 땐 비행기가 더 작아서', '조종사가 집에 빨리 가고 싶어서', '돌아올 땐 바다가 더 좁아져서'],
+                    answer: 'A', explain: '하늘 높은 곳에는 서쪽에서 동쪽으로 부는 아주 센 바람(제트기류)이 있어요. 한국으로 올 땐 이 바람이 등을 밀어줘서 더 빨라져요!'
+                }
+            },
+            {
+                id: 2, cat: 'culture', color: 'orange', emoji: '🏙️',
+                img: 'Kaohsiung montage 2010.jpg',
+                tag: '02. 가오슝은 어떤 도시?', caption: '🌴 대만 남쪽의 바닷가 항구 도시',
+                title: '따뜻한 남쪽 항구 도시, 가오슝',
+                points: [
+                    '<strong>대만의 남쪽</strong>: 가오슝은 고구마처럼 생긴 대만 섬의 <span class="text-amber-300 font-bold">아래쪽(남쪽)</span>에 있어요.',
+                    '<strong>커다란 항구</strong>: 큰 배와 컨테이너가 드나드는 바닷가 도시예요. 배를 구경할 곳이 많아요!',
+                    '<strong>2월에도 따뜻</strong>: 우리가 가는 2월 말에도 낮에는 반팔을 입을 만큼 따뜻한 날이 많아요. 선크림과 모자 필수!',
+                    '<strong>돈은 대만 달러</strong>: 대만 돈 ‘NT$(대만 달러)’를 써요.'
+                ],
+                quiz: {
+                    type: 'ox', q: '가오슝은 대만의 남쪽에 있는 바닷가 항구 도시다?',
+                    answer: 'O', explain: '맞아요! 가오슝은 대만 남쪽의 큰 항구 도시라서 바다와 배를 많이 볼 수 있어요.'
+                }
+            },
+            {
+                id: 3, cat: 'traffic', color: 'violet', emoji: '🌈',
+                img: 'Dome of Light at Formosa Boulevard Station 2021-07-18.jpg',
+                tag: '03. 가오슝 지하철 MRT', caption: '🌈 메이리다오역 ‘빛의 돔’',
+                title: '무지개 천장이 있는 지하철역!',
+                points: [
+                    '<strong>두 가지 색 노선</strong>: 가오슝 지하철은 <span class="text-rose-300 font-bold">빨간 레드라인</span>과 <span class="text-orange-300 font-bold">주황 오렌지라인</span>이 있어요.',
+                    '<strong>공항에서 바로</strong>: 공항역(R4)에서 레드라인을 타면 20분도 안 걸려 시내에 도착해요.',
+                    '<strong>빛의 돔</strong>: 두 노선이 만나는 <span class="text-amber-300 font-bold">메이리다오역</span> 천장은 알록달록 유리로 만든 거대한 예술 작품이에요.',
+                    '<strong>지하철 규칙</strong>: 대만 지하철 안에서는 물도 간식도 먹으면 안 돼요!'
+                ],
+                quiz: {
+                    type: 'abcd', q: '알록달록 유리 천장 ‘빛의 돔’이 있는 지하철역 이름은?',
+                    options: ['서울역', '메이리다오역', '부산역', '타이베이역'],
+                    answer: 'B', explain: '빛의 돔은 가오슝 메이리다오(美麗島)역에 있어요. ‘아름다운 섬’이라는 뜻이에요!'
+                }
+            },
+            {
+                id: 4, cat: 'traffic', color: 'emerald', emoji: '🚋',
+                img: '環狀輕軌列車於C2站 4.JPG',
+                tag: '04. 잔디 위의 경전철', caption: '🚋 가오슝 환상 경전철(LRT)',
+                title: '잔디밭 위를 달리는 꼬마 전차',
+                points: [
+                    '<strong>경전철(트램)</strong>: 도로와 공원 사이를 달리는 작고 귀여운 전차예요. 선로 사이에 <span class="text-emerald-300 font-bold">초록 잔디</span>가 깔린 곳도 있어요.',
+                    '<strong>전깃줄이 없어요</strong>: 머리 위 전깃줄 대신, <span class="text-amber-300 font-bold">정류장에 서 있는 동안 전기를 충전</span>하고 다음 정류장까지 달려요.',
+                    '<strong>창밖 구경</strong>: 바다와 항구, 강을 따라 달려서 창밖 풍경이 정말 멋져요.',
+                    '<strong>3일차에 탑승</strong>: 하마싱 철도문화원 근처에서 타 볼 거예요!'
+                ],
+                quiz: {
+                    type: 'ox', q: '가오슝 경전철은 정류장에 서 있는 동안 전기를 충전한다?',
+                    answer: 'O', explain: '정답! 머리 위 전깃줄이 없는 구간이 있어서, 정류장에 멈출 때마다 재빨리 전기를 채워요.'
+                }
+            },
+            {
+                id: 5, cat: 'places', color: 'amber', emoji: '🚂',
+                img: 'Hamasen Museum of Taiwan Railway front view 20190819.jpg',
+                tag: '05. 하마싱 철도문화원', caption: '🚂 옛 기찻길이 공원이 된 곳',
+                title: '기차 박사 은찬이의 필수 코스!',
+                points: [
+                    '<strong>옛날 기차역 자리</strong>: 예전에 화물 기차가 오가던 넓은 선로가 이제는 기찻길 공원이 되었어요.',
+                    '<strong>이름의 비밀</strong>: ‘하마싱’은 옛날 말로 <span class="text-amber-300 font-bold">‘바닷가 기찻길(하마센)’</span>이라는 뜻에서 왔어요.',
+                    '<strong>대만철도관</strong>: 대만 곳곳의 기차와 역을 작게 만든 <strong>커다란 모형 기차 마을</strong>을 볼 수 있어요.',
+                    '<strong>진짜 기관차</strong>: 공원 곳곳에 옛날 기관차와 신호기가 서 있어요. 사진 찍기 최고!'
+                ],
+                quiz: {
+                    type: 'abcd', q: '‘하마싱’이라는 이름은 원래 어떤 뜻에서 왔을까요?',
+                    options: ['높은 산 기찻길', '바닷가 기찻길', '하늘을 나는 기차', '하얀 말'],
+                    answer: 'B', explain: '하마싱은 ‘바닷가(하마) + 선로(센)’, 즉 바닷가 기찻길이라는 옛말에서 왔어요.'
+                }
+            },
+            {
+                id: 6, cat: 'places', color: 'cyan', emoji: '⛴️',
+                img: 'Cijin Island, Kaohsiung (52831678391).jpg',
+                tag: '06. 배 타고 치진섬', caption: '⛴️ 구산 선착장 → 치진섬',
+                title: '페리를 타고 바다 건너 섬으로!',
+                points: [
+                    '<strong>치진섬</strong>: 가오슝 항구 바로 앞에 길쭉하게 누워 있는 섬이에요. 모래 해변과 해산물 거리가 있어요.',
+                    '<strong>페리 타기</strong>: 하마싱 근처 <span class="text-cyan-300 font-bold">구산 선착장</span>에서 배를 타면 금방 도착해요. 교통카드로 탈 수 있어요.',
+                    '<strong>배 구경</strong>: 항구를 드나드는 커다란 화물선을 가까이에서 볼 수 있어요.',
+                    '<strong>모래놀이</strong>: 치진 해변에서 은채와 함께 모래성을 쌓아 봐요!'
+                ],
+                quiz: {
+                    type: 'abcd', q: '하마싱에서 치진섬으로 건너갈 때 무엇을 타고 갈까요?',
+                    options: ['비행기', '페리(배)', '케이블카', '자전거'],
+                    answer: 'B', explain: '구산 선착장에서 페리를 타고 바다를 건너면 치진섬에 도착해요!'
+                }
+            },
+            {
+                id: 7, cat: 'places', color: 'rose', emoji: '🐉',
+                img: 'Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-01.jpg',
+                tag: '07. 연지담 용호탑', caption: '🐉 용과 호랑이 쌍둥이 탑',
+                title: '용의 입으로 들어가 호랑이 입으로!',
+                points: [
+                    '<strong>연지담</strong>: 연꽃 연못이라는 뜻의 커다란 호수예요. 호수 위에 알록달록한 탑들이 서 있어요.',
+                    '<strong>용호탑</strong>: 7층짜리 쌍둥이 탑 앞에 커다란 <span class="text-emerald-300 font-bold">용</span>과 <span class="text-amber-300 font-bold">호랑이</span> 입이 있어요.',
+                    '<strong>행운의 순서</strong>: <strong>용의 입으로 들어가서 호랑이 입으로 나오면</strong> 나쁜 일은 사라지고 좋은 일이 생긴대요!',
+                    '<strong>지그재그 다리</strong>: 탑까지 구불구불한 다리를 건너가요. 은채 손을 꼭 잡아요.'
+                ],
+                quiz: {
+                    type: 'abcd', q: '용호탑에서 행운을 얻으려면 어디로 들어가야 할까요?',
+                    options: ['용의 입', '호랑이의 꼬리', '탑의 지붕', '호랑이의 입'],
+                    answer: 'A', explain: '용의 입으로 들어가서 호랑이 입으로 나오는 게 행운의 순서예요!'
+                }
+            },
+            {
+                id: 8, cat: 'nature', color: 'blue', emoji: '🐋',
+                img: 'Entrance to the National Museum of Marine Biology and Aquarium.jpg',
+                tag: '08. 해양생물박물관', caption: '🐋 컨딩 가는 길의 거대 수족관',
+                title: '바닷속 터널을 걸어 볼까?',
+                points: [
+                    '<strong>국립해양생물박물관</strong>: 컨딩 가는 길, 처청이라는 마을에 있는 아주 큰 수족관이에요.',
+                    '<strong>바닷속 터널</strong>: 유리 터널 위로 상어와 가오리가 헤엄쳐 지나가요.',
+                    '<strong>하얀 돌고래</strong>: 동그란 이마를 가진 하얀 돌고래 <span class="text-sky-300 font-bold">‘벨루가’</span>와 뒤뚱뒤뚱 펭귄도 만날 수 있어요.',
+                    '<strong>2일차 첫 코스</strong>: 렌터카를 타고 아침 일찍 출발해요!'
+                ],
+                quiz: {
+                    type: 'abcd', q: '동그란 이마를 가진 하얀 돌고래의 이름은 무엇일까요?',
+                    options: ['판다', '벨루가', '코알라', '펭귄'],
+                    answer: 'B', explain: '하얀 돌고래의 이름은 벨루가예요. 이마가 말랑말랑하고 다양한 소리를 내요!'
+                }
+            },
+            {
+                id: 9, cat: 'nature', color: 'teal', emoji: '🗼',
+                img: 'Eluanbi Lighthouse, Kenting National Park, Pingtung County, Taiwan.jpg',
+                tag: '09. 컨딩 & 어롼비 등대', caption: '🗼 대만 최남단의 하얀 등대',
+                title: '대만의 맨 아래 끝까지 가 보자!',
+                points: [
+                    '<strong>컨딩</strong>: 대만 가장 남쪽에 있는 국립공원이에요. 파란 바다와 하얀 모래사장이 펼쳐져요.',
+                    '<strong>어롼비 등대</strong>: 대만 섬의 <span class="text-teal-300 font-bold">남쪽 끝</span> 근처에 서 있는 하얀 등대예요. 밤바다의 배들에게 길을 알려줘요.',
+                    '<strong>남만 해변</strong>: 파도 소리를 들으며 발을 담그고 조개껍데기를 찾아봐요.',
+                    '<strong>렌터카 여행</strong>: 아빠가 운전하고, 은찬이와 은채는 카시트에 앉아서 가요.'
+                ],
+                quiz: {
+                    type: 'ox', q: '어롼비 등대는 대만 섬의 가장 북쪽 끝에 있다?',
+                    answer: 'X', explain: '아니에요! 어롼비 등대는 대만의 가장 남쪽 끝, 컨딩 근처에 있어요.'
+                }
+            },
+            {
+                id: 10, cat: 'food', color: 'yellow', emoji: '🏮',
+                img: 'Kaohsiung Liuhe Night Street Market 2.jpg',
+                tag: '10. 야시장 간식', caption: '🏮 류허 야시장',
+                title: '밤이 되면 열리는 맛있는 시장',
+                points: [
+                    '<strong>야시장</strong>: 해가 지면 길거리에 음식 가게가 쭉 늘어서는 밤 시장이에요.',
+                    '<strong>파파야 우유</strong>: 가오슝은 달콤한 <span class="text-amber-300 font-bold">파파야 우유(무과뉴나이)</span>가 유명해요.',
+                    '<strong>고구마볼</strong>: 쫀득쫀득 동그란 고구마볼은 은채도 먹기 좋은 간식이에요.',
+                    '<strong>대왕 닭튀김</strong>: 얼굴만 한 바삭바삭 닭튀김 ‘지파이’도 있어요!'
+                ],
+                quiz: {
+                    type: 'abcd', q: '가오슝에서 유명한 달콤한 과일 우유는 무엇일까요?',
+                    options: ['파파야 우유', '수박 콜라', '포도 라면', '딸기 김치'],
+                    answer: 'A', explain: '파파야 우유는 파파야와 우유를 갈아 만든 가오슝의 대표 음료예요!'
+                }
+            },
+            {
+                id: 11, cat: 'culture', color: 'pink', emoji: '🌉',
+                img: 'Kaohsiung-Love-River.jpg',
+                tag: '11. 아이허(사랑의 강)', caption: '🌉 밤이 반짝이는 강',
+                title: '밤이 되면 반짝반짝, 사랑의 강',
+                points: [
+                    '<strong>아이허</strong>: 가오슝 시내를 가로지르는 강이에요. 한자로 <span class="text-pink-300 font-bold">愛河</span>, ‘사랑의 강’이라는 뜻이에요.',
+                    '<strong>밤 산책</strong>: 밤이 되면 다리와 강가에 불빛이 켜져서 반짝반짝 예뻐요.',
+                    '<strong>등불 축제</strong>: 설날이 지나고 보름달이 뜨는 즈음 커다란 등불 축제가 열리기도 해요. (우리 여행 때 열리는지는 미리 확인!)',
+                    '<strong>경전철도 지나가요</strong>: 강 위 다리를 경전철이 건너가는 모습도 볼 수 있어요.'
+                ],
+                quiz: {
+                    type: 'ox', q: '아이허(愛河)의 ‘아이(愛)’는 사랑이라는 뜻이다?',
+                    answer: 'O', explain: '맞아요! 愛(아이)는 사랑, 河(허)는 강. 그래서 ‘사랑의 강’이에요.'
+                }
+            }
+        ];
+
+        // 12번 중국어 회화 카드 (가로로 넓은 카드)
+        const PHRASES = [
+            { emoji: '👋', zh: '你好', pron: '니 하오', ko: '안녕하세요' },
+            { emoji: '🙏', zh: '謝謝', pron: '씨에씨에', ko: '감사합니다' },
+            { emoji: '😋', zh: '好吃', pron: '하오 츠', ko: '맛있어요' },
+            { emoji: '👦', zh: '我是恩燦', pron: '워 쓰 언찬', ko: '저는 은찬이에요' },
+            { emoji: '🇰🇷', zh: '我來自韓國', pron: '워 라이 쯔 한궈', ko: '저는 한국에서 왔어요' },
+            { emoji: '🚻', zh: '廁所在哪裡？', pron: '처쒀 짜이 나리?', ko: '화장실 어디예요?' },
+            { emoji: '👉', zh: '我要這個', pron: '워 야오 쩌거', ko: '이거 주세요' },
+            { emoji: '👋', zh: '再見', pron: '짜이 찌엔', ko: '안녕히 계세요' }
+        ];
+        const CHINESE_CARD = {
+            id: 12, cat: 'chinese',
+            quiz: {
+                type: 'abcd', q: '야시장에서 갑자기 화장실에 가고 싶어요! “화장실 어디예요?”는 중국어로 뭐라고 할까요?',
+                options: ['謝謝 (씨에씨에)', '廁所在哪裡？ (처쒀 짜이 나리?)', '好吃 (하오 츠)', '再見 (짜이 찌엔)'],
+                answer: 'B', explain: '화장실이 급할 땐 “廁所在哪裡？(처쒀 짜이 나리?)” 하고 물어봐요!'
+            }
+        };
+
+        const ALL_QUIZ = {};
+        CARDS.forEach(c => ALL_QUIZ[c.id] = c.quiz);
+        ALL_QUIZ[CHINESE_CARD.id] = CHINESE_CARD.quiz;
+        const TOTAL_CARDS = CARDS.length + 1;
+
+        // Tailwind Play CDN이 클래스를 인식하도록 색상별 클래스는 미리 문자열로 둡니다.
+        const COLOR = {
+            sky:     { tag: 'bg-sky-600/90 text-white',      title: 'text-sky-300',     btn: 'bg-sky-600 hover:bg-sky-500 text-white',         grad: 'from-sky-700 to-indigo-800' },
+            orange:  { tag: 'bg-orange-500/90 text-white',   title: 'text-orange-300',  btn: 'bg-orange-500 hover:bg-orange-400 text-white',   grad: 'from-orange-600 to-rose-700' },
+            violet:  { tag: 'bg-violet-600/90 text-white',   title: 'text-violet-300',  btn: 'bg-violet-600 hover:bg-violet-500 text-white',   grad: 'from-violet-700 to-fuchsia-700' },
+            emerald: { tag: 'bg-emerald-600/90 text-white',  title: 'text-emerald-300', btn: 'bg-emerald-600 hover:bg-emerald-500 text-white', grad: 'from-emerald-700 to-teal-700' },
+            amber:   { tag: 'bg-amber-500/90 text-slate-950',title: 'text-amber-300',   btn: 'bg-amber-500 hover:bg-amber-400 text-slate-950', grad: 'from-amber-600 to-orange-700' },
+            cyan:    { tag: 'bg-cyan-600/90 text-white',     title: 'text-cyan-300',    btn: 'bg-cyan-600 hover:bg-cyan-500 text-white',       grad: 'from-cyan-700 to-sky-800' },
+            rose:    { tag: 'bg-rose-600/90 text-white',     title: 'text-rose-300',    btn: 'bg-rose-600 hover:bg-rose-500 text-white',       grad: 'from-rose-700 to-amber-700' },
+            blue:    { tag: 'bg-blue-600/90 text-white',     title: 'text-blue-300',    btn: 'bg-blue-600 hover:bg-blue-500 text-white',       grad: 'from-blue-700 to-cyan-700' },
+            teal:    { tag: 'bg-teal-600/90 text-white',     title: 'text-teal-300',    btn: 'bg-teal-600 hover:bg-teal-500 text-white',       grad: 'from-teal-600 to-sky-700' },
+            yellow:  { tag: 'bg-yellow-400/90 text-slate-950',title: 'text-yellow-300', btn: 'bg-yellow-400 hover:bg-yellow-300 text-slate-950',grad: 'from-yellow-600 to-red-700' },
+            pink:    { tag: 'bg-pink-600/90 text-white',     title: 'text-pink-300',    btn: 'bg-pink-600 hover:bg-pink-500 text-white',       grad: 'from-pink-700 to-violet-800' }
+        };
+
+        function pad2(n) { return String(n).padStart(2, '0'); }
+
+        // 사진을 못 불러오면 이모지 그라데이션 박스로 교체
+        function imgFallback(imgEl) {
+            const wrap = imgEl.parentElement;
+            const emoji = imgEl.dataset.emoji || '📷';
+            const grad = imgEl.dataset.grad || 'from-slate-700 to-slate-800';
+            const box = document.createElement('div');
+            box.className = 'img-fallback bg-gradient-to-br ' + grad;
+            box.textContent = emoji;
+            imgEl.replaceWith(box);
+            if (wrap) wrap.classList.add('img-failed');
+        }
+
+        function completeOverlay(msg) {
+            return `
+                <div class="complete-badge hidden absolute inset-0 bg-emerald-950/70 backdrop-blur-xs z-20 flex flex-col items-center justify-center p-4">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center text-3xl shadow-lg animate-pop mb-2">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span class="font-kids text-lg text-emerald-300">탐험 완료!</span>
+                    <span class="text-xs text-slate-300">${msg}</span>
+                    <button onclick="flipCard(this)" class="mt-4 px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-200 hover:bg-slate-700 border border-slate-700">
+                        퀴즈 다시 풀기 <i class="fa-solid fa-arrow-rotate-right ml-1"></i>
+                    </button>
+                </div>`;
+        }
+
+        function quizBack(id, quiz, wide) {
+            const isOX = quiz.type === 'ox';
+            const label = isOX ? 'O/X 퀴즈' : '4지선다 퀴즈';
+            const answers = isOX ? `
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <button onclick="checkQuiz(${id}, 'O', this)" class="quiz-btn p-4 rounded-xl bg-slate-800/80 hover:bg-emerald-600/30 border border-slate-700 hover:border-emerald-500 text-emerald-400 font-kids text-xl transition">⭕️ 그렇다 (O)</button>
+                    <button onclick="checkQuiz(${id}, 'X', this)" class="quiz-btn p-4 rounded-xl bg-slate-800/80 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-500 text-rose-400 font-kids text-xl transition">❌ 아니다 (X)</button>
+                </div>` : `
+                <div class="grid grid-cols-1 ${wide ? 'md:grid-cols-2' : ''} gap-2 mt-3">
+                    ${quiz.options.map((o, i) => `<button onclick="checkQuiz(${id}, '${'ABCD'[i]}', this)" class="quiz-btn p-2.5 rounded-lg bg-slate-800 text-left text-xs text-slate-200 hover:bg-slate-700 transition">${'①②③④'[i]} ${o}</button>`).join('')}
+                </div>`;
+            return `
+                <div class="flip-card-back absolute inset-0 glass-card rounded-2xl border border-indigo-500/40 p-5 flex flex-col justify-between overflow-y-auto shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-indigo-400 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-question"></i> ${label} #${pad2(id)}
+                            </span>
+                            <button onclick="flipCard(this)" class="text-slate-400 hover:text-white text-xs">
+                                <i class="fa-solid fa-rotate-left mr-1"></i>카드 다시보기
+                            </button>
+                        </div>
+                        <h4 class="font-kids text-base text-white mb-2">Q. ${quiz.q}</h4>
+                        ${answers}
+                        <div id="quiz-feedback-${id}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+                    </div>
+                    <div class="text-[11px] text-slate-400 text-center pt-2">정답을 맞히면 탐험 완료 체크가 생겨요!</div>
+                </div>`;
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            let html = CARDS.map(c => {
+                const col = COLOR[c.color];
+                return `
+                <div class="card-item flip-card group" data-id="${c.id}" data-cat="${c.cat}">
+                    <div class="flip-card-inner relative w-full h-[540px] rounded-2xl">
+                        <div class="flip-card-front absolute inset-0 glass-card rounded-2xl border border-slate-700/60 p-5 flex flex-col justify-between overflow-hidden shadow-xl hover:border-orange-500/50 transition">
+                            ${completeOverlay('퀴즈를 맞혔어요')}
+                            <div>
+                                <div class="relative h-44 rounded-xl overflow-hidden mb-3.5 bg-slate-800">
+                                    <img src="${commonsImg(c.img)}" data-emoji="${c.emoji}" data-grad="${col.grad}" onerror="imgFallback(this)" alt="${c.caption.replace(/"/g, '')}" class="w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"></div>
+                                    <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md ${col.tag} text-[11px] font-bold">${c.tag}</span>
+                                    <span class="absolute bottom-2 left-2.5 right-2.5 text-xs text-slate-100 font-semibold">${c.caption}</span>
+                                </div>
+                                <h3 class="font-kids text-lg ${col.title} mb-1.5">${c.title}</h3>
+                                <div class="space-y-1.5 text-xs text-slate-300 leading-relaxed">
+                                    ${c.points.map(p => `<p>• ${p}</p>`).join('')}
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                                <span class="text-[11px] text-slate-400">배운 내용 퀴즈 풀기</span>
+                                <button onclick="flipCard(this)" class="px-4 py-2 rounded-xl ${col.btn} text-xs font-bold transition flex items-center gap-1.5 shadow-md">
+                                    퀴즈 도전 <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        ${quizBack(c.id, c.quiz, false)}
+                    </div>
+                </div>`;
+            }).join('');
+
+            // 중국어 회화 카드
+            html += `
+                <div class="card-item flip-card group md:col-span-2 lg:col-span-3" data-id="${CHINESE_CARD.id}" data-cat="chinese">
+                    <div class="flip-card-inner relative w-full h-[860px] sm:h-[620px] md:h-[520px] rounded-2xl">
+                        <div class="flip-card-front absolute inset-0 glass-card rounded-2xl border border-teal-500/50 p-5 md:p-6 flex flex-col overflow-y-auto shadow-2xl">
+                            ${completeOverlay('현지인처럼 말할 수 있어요')}
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-500/40 text-teal-300 flex items-center justify-center text-2xl shrink-0">🗣️</div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2 py-0.5 rounded bg-teal-600/80 text-white text-[10px] font-bold">12. 필수 생생 회화</span>
+                                            <h3 class="font-kids text-lg md:text-xl text-teal-300">가오슝에서 바로 쓰는 8가지 매직 중국어!</h3>
+                                        </div>
+                                        <p class="text-xs text-slate-400 mt-0.5">‘듣기’를 누르면 대만식 발음으로 읽어줘요. 따라 해 보세요!</p>
+                                    </div>
+                                </div>
+                                <button onclick="flipCard(this)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shrink-0">
+                                    중국어 퀴즈 도전 <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${PHRASES.map(p => `
+                                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 hover:border-teal-500/40 transition flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="text-2xl">${p.emoji}</span>
+                                        <div class="min-w-0">
+                                            <div class="flex flex-wrap items-baseline gap-x-2">
+                                                <span class="text-base font-bold text-teal-300">${p.zh}</span>
+                                                <span class="text-xs font-semibold text-amber-300">[${p.pron}]</span>
+                                            </div>
+                                            <span class="text-xs text-slate-300">${p.ko}</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="speakChinese('${p.zh}', this)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-teal-600 text-teal-300 hover:text-white transition flex items-center gap-1 text-xs shrink-0" title="발음 듣기">
+                                        <i class="fa-solid fa-volume-high"></i> <span class="hidden sm:inline">듣기</span>
+                                    </button>
+                                </div>`).join('')}
+                            </div>
+                        </div>
+                        ${quizBack(CHINESE_CARD.id, CHINESE_CARD.quiz, true)}
+                    </div>
+                </div>`;
+            grid.innerHTML = html;
+
+            // 카테고리 탭
+            const counts = { all: TOTAL_CARDS };
+            CARDS.forEach(c => counts[c.cat] = (counts[c.cat] || 0) + 1);
+            counts.chinese = (counts.chinese || 0) + 1;
+            const tabs = [['all', '전체 모험', 'fa-layer-group']].concat(
+                Object.keys(CATEGORIES).filter(k => counts[k]).map(k => [k, CATEGORIES[k].label, CATEGORIES[k].icon])
+            );
+            document.getElementById('catTabs').innerHTML = tabs.map(([k, label, icon]) => `
+                <button onclick="filterCards('${k}')" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${k === 'all' ? 'bg-orange-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}" data-cat="${k}">
+                    <i class="fa-solid ${icon}"></i> ${label} (${counts[k]})
+                </button>`).join('');
+
+            // 사진 출처 목록
+            document.getElementById('creditList').innerHTML = CARDS.map(c =>
+                `<li><a href="${commonsPage(c.img)}" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-600 hover:text-slate-200">${pad2(c.id)}. ${c.img}</a></li>`
+            ).join('');
+
+            document.getElementById('totalCardsText').textContent = TOTAL_CARDS;
+        }
+
+        // ---------- 진척도 ----------
+        function getProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : {};
+            } catch (e) { return {}; }
+        }
+        function saveProgress(progress) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) { /* 저장 불가 환경 */ }
+        }
+
+        function updateProgressUI() {
+            const progress = getProgress();
+            const completedCount = Object.keys(ALL_QUIZ).filter(id => progress[id] === true).length;
+            const pct = Math.round((completedCount / TOTAL_CARDS) * 100);
+            document.getElementById('progressText').textContent = `${completedCount} / ${TOTAL_CARDS} (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            const badge = document.getElementById('badgeLevel');
+            const base = 'text-xs px-2.5 py-0.5 rounded-full font-semibold font-sans ';
+            if (completedCount === 0) {
+                badge.textContent = '🌟 초보 탐험가';
+                badge.className = base + 'bg-slate-800 text-slate-300 border border-slate-700';
+            } else if (completedCount < 6) {
+                badge.textContent = '🥉 호기심 탐험가';
+                badge.className = base + 'bg-amber-900/40 text-amber-300 border border-amber-700/50';
+            } else if (completedCount < TOTAL_CARDS) {
+                badge.textContent = '🥈 열정의 탐험대장';
+                badge.className = base + 'bg-sky-900/40 text-sky-300 border border-sky-700/50';
+            } else {
+                badge.textContent = '👑 가오슝 여행 마스터!';
+                badge.className = base + 'bg-orange-900/40 text-orange-300 border border-orange-500/50 animate-pulse';
+            }
+
+            document.querySelectorAll('.card-item').forEach(card => {
+                const id = card.getAttribute('data-id');
+                const overlay = card.querySelector('.complete-badge');
+                overlay.classList.toggle('hidden', !progress[id]);
+            });
+
+            let shown = false;
+            try { shown = !!sessionStorage.getItem(MODAL_FLAG); } catch (e) { /* 무시 */ }
+            if (completedCount === TOTAL_CARDS && !shown) {
+                document.getElementById('masterModal').classList.remove('hidden');
+                try { sessionStorage.setItem(MODAL_FLAG, 'true'); } catch (e) { /* 무시 */ }
+            }
+        }
+
+        function flipCard(btn) {
+            btn.closest('.flip-card').classList.toggle('flipped');
+        }
+
+        function checkQuiz(id, answer, btn) {
+            const quiz = ALL_QUIZ[id];
+            const isCorrect = quiz.answer === answer;
+            const feedbackEl = document.getElementById(`quiz-feedback-${id}`);
+            const parentCard = btn.closest('.flip-card');
+
+            feedbackEl.className = 'mt-3 p-3 rounded-xl text-xs border ' +
+                (isCorrect ? 'bg-emerald-950/60 border-emerald-500 text-emerald-300' : 'bg-rose-950/60 border-rose-500 text-rose-300');
+
+            if (isCorrect) {
+                feedbackEl.innerHTML = `
+                    <div class="flex items-start gap-2">
+                        <span class="text-base">🎉</span>
+                        <div><strong class="font-bold">딩동댕! 정답이에요!</strong>
+                        <p class="text-[11px] text-slate-300 mt-0.5">${quiz.explain}</p></div>
+                    </div>`;
+                const progress = getProgress();
+                progress[id] = true;
+                saveProgress(progress);
+                setTimeout(() => {
+                    parentCard.classList.remove('flipped');
+                    updateProgressUI();
+                }, 1800);
+            } else {
+                feedbackEl.innerHTML = `
+                    <div class="flex items-start gap-2">
+                        <span class="text-base">💡</span>
+                        <div><strong class="font-bold">아쉬워요! 다시 한번 생각해 보세요.</strong>
+                        <p class="text-[11px] text-slate-300 mt-0.5">카드 앞면을 다시 읽어 보고 도전해 봐요!</p></div>
+                    </div>`;
+            }
+        }
+
+        function speakChinese(text, btn) {
+            if (!('speechSynthesis' in window)) {
+                alert('현재 브라우저에서는 음성 재생(TTS)을 지원하지 않습니다.');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-TW';
+            utterance.rate = 0.85;
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 재생 중';
+            const restore = () => { btn.innerHTML = originalHtml; };
+            utterance.onend = restore;
+            utterance.onerror = restore;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function filterCards(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const on = btn.getAttribute('data-cat') === cat;
+                btn.classList.toggle('bg-orange-600', on);
+                btn.classList.toggle('text-white', on);
+                btn.classList.toggle('shadow-md', on);
+                btn.classList.toggle('bg-slate-800', !on);
+                btn.classList.toggle('text-slate-300', !on);
+            });
+            document.querySelectorAll('.card-item').forEach(card => {
+                const show = cat === 'all' || card.getAttribute('data-cat') === cat;
+                card.classList.toggle('hidden', !show);
+            });
+        }
+
+        function resetProgress() {
+            if (confirm('모든 퀴즈 진척도와 배지를 처음부터 다시 풀도록 초기화할까요?')) {
+                try { localStorage.removeItem(STORAGE_KEY); sessionStorage.removeItem(MODAL_FLAG); } catch (e) { /* 무시 */ }
+                updateProgressUI();
+            }
+        }
+
+        function closeMasterModal() {
+            document.getElementById('masterModal').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards();
+            updateProgressUI();
+        });
+    </script>
+</body>
+</html>
